@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="format-detection" content="telephone=no">
+    <title>Leadio - Lead Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <script>
+        (function() {
+            var theme = localStorage.getItem('leadio_theme');
+            if (theme) document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <style>
+/* ========== CSS RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scrollbar-gutter: stable; }
+* { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.15) transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
+[data-theme="dark"] * { scrollbar-color: rgba(255,255,255,0.15) transparent; }
+[data-theme="dark"] *::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); }
+[data-theme="dark"] *::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+
+/* ========== CSS VARIABLES - LIGHT ========== */
+:root, [data-theme="light"] {
+    --bg-body: #F8FAFC; --bg-primary: #FFFFFF; --bg-secondary: #F1F5F9; --bg-tertiary: #E2E8F0; --bg-hover: #F1F5F9; --bg-active: #E2E8F0;
+    --text-primary: #0F172A; --text-secondary: #475569; --text-muted: #94A3B8; --text-inverse: #FFFFFF;
+    --border: #E2E8F0; --border-hover: #CBD5E1; --border-focus: #3B82F6;
+    --accent: #3B82F6; --accent-hover: #2563EB; --accent-light: #EFF6FF; --accent-rgb: 59, 130, 246;
+    --success: #10B981; --success-bg: #ECFDF5; --error: #EF4444; --error-bg: #FEF2F2; --warning: #F59E0B; --warning-bg: #FFFBEB;
+    --stage-incoming: #6B7280; --stage-discovery: #3B82F6; --stage-analysis: #F59E0B; --stage-followup: #10B981; --stage-quote: #8B5CF6; --stage-negotiation: #EC4899; --stage-onhold: #8B5CF6; --stage-archived: #9CA3AF;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05); --shadow: 0 4px 6px -1px rgba(0,0,0,0.1); --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.1); --shadow-header: 0 1px 3px rgba(0,0,0,0.1); --shadow-nav: 0 -1px 10px rgba(0,0,0,0.1);
+    --radius: 12px; --radius-sm: 8px; --radius-lg: 16px; --transition: 0.2s ease; --transition-slow: 0.3s ease;
+}
+
+/* ========== CSS VARIABLES - DARK ========== */
+[data-theme="dark"] {
+    --bg-body: #0F172A; --bg-primary: #1E293B; --bg-secondary: #334155; --bg-tertiary: #475569; --bg-hover: #334155; --bg-active: #475569;
+    --text-primary: #F8FAFC; --text-secondary: #CBD5E1; --text-muted: #64748B; --text-inverse: #0F172A;
+    --border: #334155; --border-hover: #475569; --border-focus: #60A5FA;
+    --accent: #60A5FA; --accent-hover: #3B82F6; --accent-light: #1E3A5F;
+    --success-bg: #064E3B; --error-bg: #7F1D1D; --warning-bg: #78350F;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3); --shadow: 0 4px 6px -1px rgba(0,0,0,0.4); --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.5); --shadow-header: 0 1px 3px rgba(0,0,0,0.3); --shadow-nav: 0 -1px 10px rgba(0,0,0,0.3);
+}
+
+/* ========== APP LAYOUT ========== */
+.leadio-app { background: var(--bg-body); color: var(--text-primary); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+.leadio-main { flex: 1; padding-top: 56px; padding-bottom: 64px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+/* ========== HEADER ========== */
+.leadio-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--bg-primary); box-shadow: var(--shadow-header); padding-top: env(safe-area-inset-top); }
+.leadio-header-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 17px; }
+.leadio-header-title { font-size: 16px; font-weight: 600; color: var(--text-primary); flex: 1; min-width: 0; text-align: left; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leadio-header-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; border-radius: 50%; color: var(--text-primary); cursor: pointer; transition: background var(--transition); }
+.leadio-header-btn:active { background: var(--bg-active); }
+.leadio-header-btn svg { width: 18px; height: 18px; transition: transform 0.3s ease, opacity 0.2s ease; }
+.leadio-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.leadio-toggle-btn { background: var(--bg-secondary); border-radius: 50%; }
+.leadio-toggle-btn:hover { background: var(--bg-tertiary); }
+.leadio-toggle-btn svg { transform-origin: center; }
+.leadio-toggle-btn:active svg { transform: rotate(20deg) scale(0.9); }
+.leadio-lang-label { font-size: 11px; font-weight: 600; color: var(--text-primary); }
+.leadio-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--text-inverse); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+.leadio-user-btn { background: transparent; padding: 0; }
+.leadio-user-btn:hover { background: transparent; }
+.leadio-user-btn .leadio-avatar { width: 100%; height: 100%; }
+.leadio-avatar-lg { width: 48px; height: 48px; font-size: 18px; }
+.leadio-back-btn { display: none; }
+.leadio-add-lead-btn { background: var(--accent) !important; color: #fff !important; }
+.leadio-add-lead-btn svg { color: #fff; }
+
+/* ========== SEARCH BAR ========== */
+.leadio-search-bar { padding: 12px; margin: 12px 17px 0 17px; background: var(--bg-primary); border-radius: 10px; }
+.leadio-search-inner { display: flex; align-items: center; background: var(--bg-secondary); border-radius: var(--radius); padding: 0 12px; height: 44px; }
+.leadio-search-icon { width: 20px; height: 20px; color: var(--text-muted); flex-shrink: 0; }
+.leadio-search-input { flex: 1; border: none; background: transparent; padding: 0 12px; font-size: 16px; color: var(--text-primary); outline: none; }
+.leadio-search-input::placeholder { color: var(--text-muted); }
+.leadio-search-clear { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; border-radius: 50%; color: var(--text-muted); cursor: pointer; }
+.leadio-search-clear svg { width: 18px; height: 18px; }
+
+/* ========== USER DROPDOWN ========== */
+.leadio-dropdown { position: fixed; top: calc(56px + env(safe-area-inset-top)); right: 8px; width: 280px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); z-index: 200; overflow: hidden; }
+.leadio-dropdown-header { display: flex; align-items: center; gap: 12px; padding: 16px; }
+.leadio-dropdown-user { flex: 1; min-width: 0; }
+.leadio-dropdown-name { display: block; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leadio-dropdown-email { display: block; font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leadio-dropdown-divider { height: 1px; background: var(--border); margin: 0; }
+.leadio-dropdown-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; background: transparent; border: none; color: var(--text-primary); font-size: 15px; text-decoration: none; cursor: pointer; transition: background var(--transition); }
+.leadio-dropdown-item:hover { background: var(--bg-secondary); }
+.leadio-dropdown-item:active { background: var(--bg-active); }
+.leadio-dropdown-item svg { width: 20px; height: 20px; color: var(--text-secondary); }
+.leadio-dropdown-danger { color: var(--error); }
+.leadio-dropdown-danger svg { color: var(--error); }
+.leadio-dropdown-toggle { cursor: pointer; }
+.leadio-dropdown-toggle:hover { background: var(--bg-secondary); }
+.leadio-dropdown-toggle span:first-of-type { flex: 1; font-weight: 500; }
+.leadio-switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+.leadio-switch input { opacity: 0; width: 0; height: 0; }
+.leadio-switch-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--text-muted); transition: 0.2s; border-radius: 26px; }
+.leadio-switch-slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: 0.2s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.leadio-switch input:checked + .leadio-switch-slider { background-color: var(--accent); }
+.leadio-switch input:checked + .leadio-switch-slider:before { transform: translateX(22px); }
+
+/* ========== BOTTOM NAVIGATION ========== */
+.leadio-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; display: flex; background: var(--bg-primary); box-shadow: var(--shadow-nav); padding-bottom: env(safe-area-inset-bottom); height: calc(64px + env(safe-area-inset-bottom)); }
+.leadio-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; position: relative; transition: color var(--transition); }
+.leadio-nav-item.active { color: var(--accent); }
+.leadio-nav-item:active { background: var(--bg-hover); }
+.leadio-nav-item svg { width: 24px; height: 24px; }
+.leadio-nav-label { font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.leadio-nav-badge { position: absolute; top: 4px; right: 50%; transform: translateX(14px); min-width: 18px; height: 18px; padding: 0 6px; background: var(--bg-tertiary); color: var(--text-secondary); font-size: 11px; font-weight: 600; border-radius: 9px; display: none; align-items: center; justify-content: center; white-space: nowrap; }
+.leadio-nav-badge:not(:empty) { display: flex; }
+
+/* ========== MORE MENU ========== */
+.leadio-more-menu { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 150; }
+.leadio-more-menu-backdrop { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); }
+.leadio-more-menu-content { position: absolute; bottom: 0; left: 0; right: 0; background: var(--bg-primary); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-bottom: env(safe-area-inset-bottom); animation: slideUp 0.3s ease; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.leadio-more-menu-header { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--text-primary); }
+.leadio-more-close { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; border-radius: 50%; color: var(--text-secondary); cursor: pointer; }
+.leadio-more-close svg { width: 20px; height: 20px; }
+.leadio-more-menu-items { padding: 8px 0; }
+.leadio-more-item { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 20px; background: transparent; border: none; color: var(--text-primary); font-size: 16px; text-align: left; cursor: pointer; transition: background var(--transition); }
+.leadio-more-item:active { background: var(--bg-active); }
+.leadio-more-item svg { width: 22px; height: 22px; color: var(--text-secondary); }
+.leadio-more-item .leadio-nav-badge { position: static; transform: none; margin-left: auto; }
+
+/* ========== CONTENT AREA ========== */
+.leadio-content { padding: 16px; }
+
+/* ========== STAGE SUMMARY ========== */
+.leadio-stage-summary { background: var(--bg-primary); border-radius: var(--radius); border: 1px solid var(--border); padding: 16px; margin: 16px; margin-bottom: 0; }
+.leadio-summary-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.leadio-summary-stage { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.leadio-summary-count { font-size: 13px; color: var(--text-muted); background: var(--bg-secondary); padding: 4px 10px; border-radius: 20px; }
+.leadio-summary-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+.leadio-summary-stat { display: flex; flex-direction: column; gap: 4px; }
+.leadio-summary-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 500; }
+.leadio-summary-value { font-size: 20px; font-weight: 700; color: var(--text-primary); }
+
+/* ========== LEAD CARDS ========== */
+.leadio-leads-list { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.leadio-lead-card { background: var(--bg-primary); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); cursor: pointer; transition: transform var(--transition), box-shadow var(--transition); }
+.leadio-lead-card:active { transform: scale(0.98); }
+.leadio-lead-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.leadio-lead-info { flex: 1; min-width: 0; }
+.leadio-lead-name { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leadio-lead-company { font-size: 14px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leadio-lead-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.leadio-action-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 50%; background: var(--bg-secondary); color: var(--text-secondary); cursor: pointer; transition: all var(--transition); position: relative; text-decoration: none; }
+.leadio-action-btn:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.leadio-action-btn svg { width: 16px; height: 16px; }
+.leadio-action-whatsapp:hover { background: #25D366; color: white; }
+.leadio-action-telegram:hover { background: #0088cc; color: white; }
+.leadio-action-meet.active { background: #dcfce7; color: #16a34a; }
+.leadio-action-meet.active:hover { background: #16a34a; color: white; }
+.leadio-action-meet.inactive { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* Tooltips */
+.leadio-action-btn[data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 6px 10px; background: #1f2937; color: white; font-size: 11px; font-weight: 500; border-radius: 6px; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; z-index: 100; pointer-events: none; }
+.leadio-action-btn[data-tooltip]::before { content: ''; position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); border: 4px solid transparent; border-top-color: #1f2937; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; z-index: 100; }
+.leadio-action-btn[data-tooltip]:hover::after, .leadio-action-btn[data-tooltip]:hover::before { opacity: 1; visibility: visible; }
+
+/* Schedule */
+.leadio-lead-schedule { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; overflow: hidden; }
+.leadio-lead-schedule svg { width: 14px; height: 14px; flex-shrink: 0; }
+.leadio-schedule-date { font-weight: 500; color: var(--text-secondary); margin-right: 2px; flex-shrink: 0; white-space: nowrap; }
+.leadio-tz-flag { width: 18px; height: 13px; border-radius: 2px; margin-left: 6px; flex-shrink: 0; }
+.leadio-tz-time { font-size: 12px; color: var(--text-muted); margin-left: 3px; white-space: nowrap; flex-shrink: 0; }
+.leadio-lead-schedule > *:nth-child(n+5) { display: none; }
+
+/* Footer */
+.leadio-lead-footer { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.leadio-lead-tag { display: inline-flex; align-items: center; padding: 4px 10px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.leadio-lead-price { display: inline-flex; align-items: center; padding: 4px 10px; background: linear-gradient(135deg, #10B981 0%, #059669 100%); border-radius: 20px; font-size: 12px; font-weight: 700; color: white; letter-spacing: 0.3px; }
+.leadio-lead-stage { margin-left: auto; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; color: white; }
+.leadio-lead-stage[data-stage="incoming"] { background: var(--stage-incoming); }
+.leadio-lead-stage[data-stage="discovery"] { background: var(--stage-discovery); }
+.leadio-lead-stage[data-stage="analysis"] { background: var(--stage-analysis); }
+.leadio-lead-stage[data-stage="follow_up"] { background: var(--stage-followup); }
+.leadio-lead-stage[data-stage="quote"] { background: var(--stage-quote); }
+.leadio-lead-stage[data-stage="negotiation"] { background: var(--stage-negotiation); }
+.leadio-lead-stage[data-stage="closed"] { background: var(--success); }
+.leadio-lead-stage[data-stage="active"] { background: #f59e0b; }
+.leadio-lead-stage[data-stage="archived"] { background: var(--stage-archived); }
+
+/* ========== SKELETON ========== */
+.leadio-skeleton { background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%); background-size: 200% 100%; animation: skeleton 1.5s ease infinite; border-radius: var(--radius-sm); }
+@keyframes skeleton { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+#leadio-skeleton { overflow: hidden; display: none; }
+.leadio-skeleton-card { pointer-events: none; cursor: default; }
+.leadio-skeleton-name { height: 24px; width: 140px; border-radius: 4px; margin-bottom: 8px; }
+.leadio-skeleton-company { height: 21px; width: 180px; border-radius: 4px; }
+.leadio-skeleton-action { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; }
+.leadio-skeleton-icon { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+.leadio-skeleton-date { width: 70px; height: 16px; border-radius: 3px; }
+.leadio-skeleton-flag { width: 18px; height: 13px; border-radius: 2px; margin-left: 6px; }
+.leadio-skeleton-time { width: 45px; height: 14px; border-radius: 3px; }
+.leadio-skeleton-tag { width: 70px; height: 26px; border-radius: 20px; }
+.leadio-skeleton-stage { width: 70px; height: 26px; border-radius: 20px; margin-left: auto; }
+.leadio-skeleton-card:nth-child(4) { display: none; }
+
+/* ========== EMPTY STATE ========== */
+.leadio-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; text-align: center; }
+.leadio-empty svg { width: 64px; height: 64px; color: var(--text-muted); margin-bottom: 16px; }
+.leadio-empty-title { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+.leadio-empty-text { font-size: 14px; color: var(--text-muted); }
+
+/* ========== DETAIL VIEW ========== */
+.leadio-detail { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 300; background: var(--bg-body); transform: translateX(100%); transition: transform 0.3s ease; display: flex; flex-direction: column; overflow: hidden; }
+.leadio-detail.active { transform: translateX(0); }
+.leadio-detail-header { flex-shrink: 0; z-index: 10; background: var(--bg-primary); padding: 0 8px; padding-top: env(safe-area-inset-top); box-shadow: var(--shadow-header); overflow: visible; }
+.leadio-detail-header-inner { display: flex; align-items: center; height: 56px; overflow: visible; }
+.leadio-detail-content { flex: 1; padding: 12px 16px; padding-bottom: 100px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.leadio-detail-card { background: var(--bg-primary); border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 10px; }
+.leadio-card-header { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
+.leadio-card-header svg { width: 16px; height: 16px; color: var(--text-muted); }
+.leadio-detail-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; }
+.leadio-detail-row svg { width: 20px; height: 20px; color: var(--text-muted); flex-shrink: 0; margin-top: 2px; }
+.leadio-detail-row-content { flex: 1; min-width: 0; }
+.leadio-detail-row-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.leadio-detail-row-value { font-size: 15px; color: var(--text-primary); word-break: break-word; white-space: pre-wrap; }
+.leadio-detail-row-value a { color: var(--accent); text-decoration: none; }
+.leadio-collapse-icon { width: 16px; height: 16px; color: var(--text-muted); transition: transform 0.2s ease; }
+.leadio-collapsible.collapsed .leadio-collapse-icon { transform: rotate(-90deg); }
+.leadio-collapsible.collapsed .leadio-card-header { border-bottom: none; }
+.leadio-collapsible-content { overflow: hidden; transition: max-height 0.3s ease, opacity 0.2s ease; }
+.leadio-collapsible.expanded .leadio-collapsible-content { max-height: 2000px; opacity: 1; overflow: visible; }
+.leadio-collapsible.collapsed .leadio-collapsible-content { max-height: 0; opacity: 0; }
+
+/* Move buttons */
+.leadio-move-next-btn { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--accent); color: var(--text-inverse); border: none; border-radius: var(--radius); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; }
+.leadio-move-next-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.leadio-move-next-btn svg { width: 16px; height: 16px; }
+.leadio-move-dropdown-wrapper { position: relative; }
+.leadio-move-dropdown { position: fixed; min-width: 180px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); z-index: 500; overflow: hidden; opacity: 0; visibility: hidden; transform: scale(0.95) translateY(-8px); transform-origin: top right; transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s; pointer-events: none; }
+.leadio-move-dropdown.open { opacity: 1; visibility: visible; transform: scale(1) translateY(0); pointer-events: auto; }
+.leadio-move-option { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px; background: none; border: none; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text-primary); cursor: pointer; transition: background 0.15s ease; text-align: left; }
+.leadio-move-option:last-child { border-bottom: none; }
+.leadio-move-option:hover { background: var(--bg-hover); }
+.leadio-move-option svg { width: 18px; height: 18px; color: var(--text-muted); }
+
+/* ========== TABLE VIEW ========== */
+.leadio-table { display: none; width: 100%; background: var(--bg-primary); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
+.leadio-table-header { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 100px; gap: 16px; padding: 12px 16px; background: var(--bg-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+.leadio-table-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 100px; gap: 16px; padding: 14px 16px; align-items: center; border-bottom: 1px solid var(--border); cursor: pointer; transition: background var(--transition); }
+.leadio-table-row:last-child { border-bottom: none; }
+.leadio-table-row:hover { background: var(--bg-hover); }
+.leadio-table-cell { font-size: 14px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leadio-table-cell-muted { color: var(--text-secondary); font-size: 13px; }
+.leadio-table-name { display: flex; align-items: center; gap: 12px; }
+.leadio-table-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+.leadio-table-info { min-width: 0; }
+.leadio-table-info-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leadio-table-info-company { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ========== ADD LEAD MODAL ========== */
+.leadio-add-lead-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.leadio-add-lead-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
+.leadio-add-lead-panel { position: relative; background: var(--bg-primary); border-radius: 12px; width: 560px; max-width: 95vw; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 20px 40px rgba(0,0,0,0.15); animation: modalFadeIn 0.2s ease; }
+@keyframes modalFadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+.leadio-add-lead-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.leadio-add-lead-header h2 { font-size: 16px; font-weight: 600; color: var(--text-primary); margin: 0; }
+.leadio-add-lead-body { padding: 8px 24px 24px; overflow-y: auto; flex: 1; min-height: 0; }
+.leadio-form-section { padding: 16px 0 0; }
+.leadio-form-section-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.leadio-form-row { display: flex; gap: 12px; margin-bottom: 10px; }
+.leadio-form-field { flex: 1; min-width: 0; }
+.leadio-form-field.full { flex-basis: 100%; }
+.leadio-form-field input, .leadio-form-field textarea { width: 100%; padding: 10px 12px; font-size: 13px; color: var(--text-primary); background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; outline: none; transition: border-color 0.15s ease; font-family: inherit; box-sizing: border-box; }
+.leadio-form-field input:focus, .leadio-form-field textarea:focus { border-color: var(--accent); }
+.leadio-form-field input::placeholder, .leadio-form-field textarea::placeholder { color: var(--text-muted); }
+.leadio-form-field input.leadio-field-error { border-color: #ef4444; }
+.leadio-form-field textarea { resize: vertical; min-height: 60px; }
+.leadio-form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+.leadio-add-lead-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid var(--border); flex-shrink: 0; }
+.leadio-add-lead-cancel { padding: 9px 20px; font-size: 13px; font-weight: 500; color: var(--text-secondary); background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
+.leadio-add-lead-cancel:hover { background: var(--bg-active); }
+.leadio-add-lead-save { padding: 9px 20px; font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border: none; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
+.leadio-add-lead-save:hover { opacity: 0.9; }
+
+/* ========== KANBAN ========== */
+.leadio-kanban { display: none; flex-direction: column; padding: 0; }
+.leadio-kanban-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 17px; flex-shrink: 0; }
+.leadio-kanban-search { display: flex; align-items: center; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; height: 38px; flex: 1; max-width: 320px; }
+.leadio-kanban-search-icon { width: 16px; height: 16px; color: var(--text-muted); flex-shrink: 0; }
+.leadio-kanban-search-input { flex: 1; border: none; background: transparent; padding: 0 10px; font-size: 14px; color: var(--text-primary); outline: none; }
+.leadio-kanban-back-btn { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; }
+.leadio-kanban-back-btn svg { width: 16px; height: 16px; }
+.leadio-kanban-columns { display: flex; flex-wrap: nowrap; gap: 16px; overflow-x: auto; overflow-y: hidden; padding: 0 16px 16px; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; cursor: grab; }
+.leadio-kanban-column { flex: 0 0 280px; display: flex; flex-direction: column; background: var(--bg-secondary); border-radius: var(--radius); border: 1px solid var(--border); height: 100%; overflow: hidden; }
+.leadio-kanban-column-header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: var(--bg-primary); border-bottom: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; position: sticky; top: 0; z-index: 2; }
+.leadio-kanban-column-header svg { width: 16px; height: 16px; color: var(--text-muted); flex-shrink: 0; }
+.leadio-kanban-column-header[data-stage="incoming"] svg { color: var(--stage-incoming); }
+.leadio-kanban-column-header[data-stage="discovery"] svg { color: var(--stage-discovery); }
+.leadio-kanban-column-header[data-stage="analysis"] svg { color: var(--stage-analysis); }
+.leadio-kanban-column-header[data-stage="follow_up"] svg { color: var(--stage-followup); }
+.leadio-kanban-column-header[data-stage="quote"] svg { color: var(--stage-quote); }
+.leadio-kanban-column-header[data-stage="negotiation"] svg { color: var(--stage-negotiation); }
+.leadio-kanban-column-header[data-stage="closed"] svg { color: var(--success); }
+.leadio-kanban-column-header[data-stage="active"] svg { color: #f59e0b; }
+.leadio-kanban-column-header[data-stage="archived"] svg { color: var(--stage-archived); }
+.leadio-kanban-column-label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.leadio-kanban-column-count { font-size: 12px; font-weight: 600; color: var(--text-muted); background: var(--bg-secondary); padding: 2px 8px; border-radius: 10px; min-width: 24px; text-align: center; margin-left: auto; }
+.leadio-kanban-cards { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; min-height: 60px; }
+.leadio-kanban-empty { display: flex; align-items: center; justify-content: center; padding: 24px 8px; color: var(--text-muted); font-size: 13px; font-style: italic; }
+.leadio-kanban-card { background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; cursor: pointer; transition: box-shadow 0.15s ease; }
+.leadio-kanban-card:hover { box-shadow: var(--shadow); border-color: var(--border-hover); }
+.leadio-kanban-card-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.leadio-kanban-card-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+.leadio-kanban-card-info { flex: 1; min-width: 0; }
+.leadio-kanban-card-name { font-size: 14px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leadio-kanban-card-company { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leadio-kanban-card-bottom { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.leadio-kanban-card-tag { display: inline-flex; align-items: center; padding: 2px 8px; background: var(--bg-secondary); border-radius: 12px; font-size: 11px; font-weight: 500; color: var(--text-secondary); }
+.leadio-kanban-card-owner { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); }
+.leadio-kanban-card-owner svg { width: 12px; height: 12px; }
+.leadio-kanban-card-value { display: inline-flex; align-items: center; padding: 2px 8px; background: linear-gradient(135deg, #10B981 0%, #059669 100%); border-radius: 12px; font-size: 11px; font-weight: 700; color: white; margin-left: auto; }
+
+/* ========== UTILITIES ========== */
+.leadio-hidden { display: none !important; }
+.leadio-text-center { text-align: center; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ========== DESKTOP TOP NAV (hidden on mobile) ========== */
+.leadio-top-nav { display: none; }
+.leadio-view-toggle { display: none; }
+
+/* ========== SCROLL TO TOP BUTTON ========== */
+.leadio-scroll-top { position: fixed; bottom: 80px; right: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--text-inverse); border: none; box-shadow: var(--shadow-lg); cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.8); transition: opacity 0.3s, transform 0.3s; z-index: 90; pointer-events: none; }
+.leadio-scroll-top.visible { opacity: 1; transform: scale(1); pointer-events: auto; }
+.leadio-scroll-top svg { width: 20px; height: 20px; }
+
+/* ========== DESKTOP LAYOUT (992px+) ========== */
+@media (min-width: 992px) {
+    .leadio-bottom-nav { display: none; }
+    .leadio-more-menu { display: none !important; }
+    .leadio-main { padding-top: 130px; padding-bottom: 24px; }
+    .leadio-header { box-shadow: none; border-bottom: 1px solid var(--border); }
+    .leadio-header-inner { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+    .leadio-header-title { text-align: left; flex: none; margin-right: auto; }
+    .leadio-top-nav { display: flex !important; position: fixed; top: calc(56px + env(safe-area-inset-top)); left: 0; right: 0; z-index: 99; background: var(--bg-primary); border-bottom: 1px solid var(--border); height: 56px; }
+    .leadio-top-nav-inner { display: flex; align-items: center; gap: 4px; max-width: 1400px; margin: 0 auto; padding: 0 40px; width: 100%; height: 100%; }
+    .leadio-desktop-layout .leadio-search-bar { display: block; padding: 0; margin: 16px 0 20px 0; }
+    .leadio-top-nav-item { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: transparent; border: none; border-radius: var(--radius); color: var(--text-secondary); font-size: 14px; font-weight: 500; cursor: pointer; transition: all var(--transition); position: relative; height: 40px; white-space: nowrap; }
+    .leadio-top-nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .leadio-top-nav-item.active { background: var(--accent-light); color: var(--accent); }
+    .leadio-top-nav-item svg { width: 18px; height: 18px; }
+    .leadio-top-nav-item .leadio-nav-badge { position: static; transform: none; margin-left: 4px; }
+    .leadio-top-nav-spacer { flex: 1; }
+    .leadio-view-toggle { display: flex; align-items: center; gap: 4px; background: var(--bg-secondary); padding: 4px; border-radius: var(--radius); }
+    .leadio-view-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 32px; background: transparent; border: none; border-radius: var(--radius-sm); color: var(--text-muted); cursor: pointer; transition: all var(--transition); }
+    .leadio-view-btn:hover { color: var(--text-primary); }
+    .leadio-view-btn.active { background: var(--bg-primary); color: var(--accent); box-shadow: var(--shadow-sm); }
+    .leadio-view-btn svg { width: 18px; height: 18px; }
+    .leadio-desktop-layout { display: block; max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+    .leadio-leads-list { padding: 0; gap: 16px; }
+    .leadio-lead-card { transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+    .leadio-lead-card:hover { border-color: var(--border-hover); box-shadow: var(--shadow); }
+    .leadio-stage-summary { margin: 0 0 20px 0; }
+    .leadio-summary-stats { gap: 40px; }
+    .leadio-summary-value { font-size: 24px; }
+    .leadio-dropdown { right: 40px; }
+    .leadio-skeleton-card:nth-child(4) { display: block; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+    .leadio-main { max-width: 700px; margin: 0 auto; }
+    .leadio-bottom-nav { max-width: 700px; left: 50%; transform: translateX(-50%); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .leadio-leads-list { padding: 20px; gap: 16px; }
+    .leadio-lead-card { padding: 18px; }
+}
+@media (max-width: 991px) { .leadio-content { padding: 0; } }
+@media (max-width: 480px) {
+    .leadio-move-next-btn { padding: 6px 10px; font-size: 12px; gap: 4px; }
+    .leadio-move-next-btn svg { width: 14px; height: 14px; }
+    .leadio-header-btn { width: 32px; height: 32px; }
+}
+
+/* Page selector removed - direct dashboard */
+.leadio-header { top: 0 !important; }
+.leadio-top-nav { top: calc(56px + env(safe-area-inset-top)) !important; }
+.leadio-main { padding-top: 56px !important; }
+@media (min-width: 992px) { .leadio-main { padding-top: 112px !important; } }
+.leadio-detail { top: 0; }
+.leadio-dropdown { top: calc(56px + env(safe-area-inset-top)); }
+
+/* Page containers */
+.page-container { display: none; }
+.page-container.active { display: block; }
+.page-dashboard { width: 100%; }
+.page-login .leadio-main { padding-top: 56px !important; padding-bottom: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.leadio-login-container { width: 100%; max-width: 400px; padding: 24px; }
+.leadio-login-box { background: var(--bg-primary); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow); }
+.leadio-login-title { font-size: 20px; font-weight: 600; color: var(--text-primary); margin-bottom: 24px; text-align: center; }
+.leadio-form-group { margin-bottom: 20px; }
+.leadio-form-group label { display: block; font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px; }
+.leadio-form-group input { width: 100%; padding: 14px 16px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); font-size: 16px; color: var(--text-primary); transition: border-color var(--transition), box-shadow var(--transition); }
+.leadio-form-group input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+.leadio-form-group input::placeholder { color: var(--text-muted); }
+.leadio-password-wrapper { position: relative; display: flex; align-items: center; }
+.leadio-password-wrapper input { width: 100%; padding-right: 48px; }
+.leadio-password-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+.leadio-password-toggle svg { width: 20px; height: 20px; }
+.leadio-checkbox { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; color: var(--text-secondary); }
+.leadio-checkbox input { width: 18px; height: 18px; accent-color: var(--accent); }
+.leadio-form-link { font-size: 14px; color: var(--accent); text-decoration: none; }
+.leadio-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; font-size: 16px; font-weight: 600; border-radius: var(--radius); border: none; cursor: pointer; transition: all var(--transition); }
+.leadio-btn-primary { width: 100%; background: var(--accent); color: var(--text-inverse); }
+.leadio-btn-primary:active { background: var(--accent-hover); transform: scale(0.98); }
+.leadio-alert { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--radius); font-size: 14px; margin-bottom: 20px; }
+.leadio-alert svg { width: 20px; height: 20px; flex-shrink: 0; }
+.leadio-alert-error { background: var(--error-bg); color: var(--error); }
+.leadio-alert-success { background: var(--success-bg); color: var(--success); }
+    </style>
+</head>
+<body class="leadio-app page-dashboard" data-view="cards">
+
+<!-- ===================== DASHBOARD PAGE ===================== -->
+<div class="page-container page-dashboard active" id="page-dashboard">
+
+<!-- Header -->
+<header class="leadio-header" id="leadio-header">
+    <div class="leadio-header-inner">
+        <button type="button" class="leadio-header-btn leadio-back-btn" id="leadio-back-btn" style="display: none;" aria-label="Back">
+            <i data-lucide="arrow-left"></i>
+        </button>
+        <h1 class="leadio-header-title" id="leadio-header-title">Leadio</h1>
+        <div class="leadio-header-actions">
+            <button type="button" class="leadio-header-btn leadio-toggle-btn leadio-add-lead-btn" id="leadio-add-lead-btn" aria-label="Add lead">
+                <i data-lucide="plus"></i>
+            </button>
+            <button type="button" class="leadio-header-btn leadio-toggle-btn" id="leadio-theme-toggle" aria-label="Toggle theme">
+                <i data-lucide="moon" id="leadio-theme-icon"></i>
+            </button>
+            <button type="button" class="leadio-header-btn leadio-toggle-btn" id="leadio-lang-toggle" aria-label="Toggle language">
+                <span class="leadio-lang-label">EN</span>
+            </button>
+            <button type="button" class="leadio-header-btn leadio-user-btn" id="leadio-user-toggle" aria-label="User menu">
+                <span class="leadio-avatar">JD</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- User Dropdown -->
+<div class="leadio-dropdown" id="leadio-user-menu" style="display: none;">
+    <div class="leadio-dropdown-header">
+        <span class="leadio-avatar leadio-avatar-lg">JD</span>
+        <div class="leadio-dropdown-user">
+            <span class="leadio-dropdown-name">John Doe</span>
+            <span class="leadio-dropdown-email">john@cuadrostudio.com</span>
+        </div>
+    </div>
+    <div class="leadio-dropdown-divider"></div>
+    <div class="leadio-dropdown-item leadio-dropdown-toggle" id="leadio-push-toggle">
+        <i data-lucide="bell"></i>
+        <span>Notifications</span>
+        <label class="leadio-switch">
+            <input type="checkbox" id="leadio-push-checkbox">
+            <span class="leadio-switch-slider"></span>
+        </label>
+    </div>
+    <div class="leadio-dropdown-divider"></div>
+    <a href="#" class="leadio-dropdown-item leadio-dropdown-danger">
+        <i data-lucide="log-out"></i>
+        <span>Logout</span>
+    </a>
+</div>
+
+<!-- Desktop Top Navigation -->
+<nav class="leadio-top-nav" id="leadio-top-nav">
+    <div class="leadio-top-nav-inner">
+        <button type="button" class="leadio-top-nav-item active" data-stage="incoming"><i data-lucide="inbox"></i><span>Lead</span><span class="leadio-nav-badge" data-badge="incoming">12</span></button>
+        <button type="button" class="leadio-top-nav-item" data-stage="discovery"><i data-lucide="phone"></i><span>Discovery</span><span class="leadio-nav-badge" data-badge="discovery">5</span></button>
+        <button type="button" class="leadio-top-nav-item" data-stage="analysis"><i data-lucide="file-text"></i><span>Analysis</span><span class="leadio-nav-badge" data-badge="analysis">3</span></button>
+        <button type="button" class="leadio-top-nav-item" data-stage="follow_up"><i data-lucide="calendar-clock"></i><span>Sales Call</span><span class="leadio-nav-badge" data-badge="follow_up">4</span></button>
+        <button type="button" class="leadio-top-nav-item" data-stage="quote"><i data-lucide="file-badge"></i><span>Quote</span><span class="leadio-nav-badge" data-badge="quote">2</span></button>
+        <button type="button" class="leadio-top-nav-item" data-stage="negotiation"><i data-lucide="handshake"></i><span>Negotiation</span><span class="leadio-nav-badge" data-badge="negotiation">1</span></button>
+        <button type="button" class="leadio-top-nav-item" data-stage="closed"><i data-lucide="check-circle"></i><span>Win</span><span class="leadio-nav-badge" data-badge="closed">8</span></button>
+        <button type="button" class="leadio-top-nav-item" data-stage="active"><i data-lucide="zap"></i><span>Active</span><span class="leadio-nav-badge" data-badge="active">6</span></button>
+        <button type="button" class="leadio-top-nav-item" data-stage="archived"><i data-lucide="archive"></i><span>Lost</span><span class="leadio-nav-badge" data-badge="archived">3</span></button>
+        <div class="leadio-top-nav-spacer"></div>
+        <div class="leadio-view-toggle">
+            <button type="button" class="leadio-view-btn active" data-view="cards" aria-label="Card view"><i data-lucide="layout-grid"></i></button>
+            <button type="button" class="leadio-view-btn" data-view="table" aria-label="Table view"><i data-lucide="table"></i></button>
+            <button type="button" class="leadio-view-btn" data-view="kanban" aria-label="Kanban view"><i data-lucide="columns-3"></i></button>
+        </div>
+    </div>
+</nav>
+
+<main class="leadio-main" id="leadio-main">
+<div class="leadio-content leadio-desktop-layout" id="leadio-dashboard">
+    <!-- Search Bar -->
+    <div class="leadio-search-bar" id="leadio-search-bar">
+        <div class="leadio-search-inner">
+            <i data-lucide="search" class="leadio-search-icon"></i>
+            <input type="search" class="leadio-search-input" id="leadio-search-input" placeholder="Search leads..." autocomplete="off">
+            <button type="button" class="leadio-search-clear" id="leadio-search-clear" aria-label="Clear"><i data-lucide="x"></i></button>
+        </div>
+    </div>
+
+    <!-- Card View -->
+    <div id="leadio-app">
+        <!-- Stage Summary -->
+        <div class="leadio-stage-summary">
+            <div class="leadio-summary-header">
+                <span class="leadio-summary-stage">Lead</span>
+                <span class="leadio-summary-count">12 leads</span>
+            </div>
+            <div class="leadio-summary-stats">
+                <div class="leadio-summary-stat">
+                    <span class="leadio-summary-label">Total Value</span>
+                    <span class="leadio-summary-value">EUR 47,500</span>
+                </div>
+                <div class="leadio-summary-stat">
+                    <span class="leadio-summary-label">Deals</span>
+                    <span class="leadio-summary-value">8</span>
+                </div>
+                <div class="leadio-summary-stat">
+                    <span class="leadio-summary-label">Avg Deal</span>
+                    <span class="leadio-summary-value">EUR 5,938</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lead Cards -->
+        <div class="leadio-leads-list" id="leadio-leads-list"></div>
+    </div>
+
+    <!-- Table View -->
+    <div class="leadio-table" id="leadio-table">
+        <div class="leadio-table-header">
+            <div>Name</div><div>Contact</div><div>Category</div><div>Schedule</div><div>Stage</div>
+        </div>
+        <div id="leadio-table-body"></div>
+    </div>
+
+    <!-- Kanban Board -->
+    <div class="leadio-kanban" id="leadio-kanban" style="display: none;"></div>
+</div>
+</main>
+
+<!-- Lead Detail Slide-in Panel -->
+<div class="leadio-detail" id="leadio-detail">
+    <header class="leadio-detail-header">
+        <div class="leadio-detail-header-inner">
+            <button type="button" class="leadio-header-btn" id="leadio-detail-close" aria-label="Close"><i data-lucide="arrow-left"></i></button>
+            <h1 class="leadio-header-title" id="leadio-detail-title">Lead Details</h1>
+            <div class="leadio-header-actions">
+                <button type="button" class="leadio-move-next-btn" id="leadio-move-next"><span id="leadio-move-next-label">Move to Discovery</span><i data-lucide="arrow-right"></i></button>
+                <div class="leadio-move-dropdown-wrapper">
+                    <button type="button" class="leadio-header-btn" id="leadio-move-toggle"><i data-lucide="chevron-down"></i></button>
+                    <div class="leadio-move-dropdown" id="leadio-move-dropdown"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="leadio-detail-content" id="leadio-detail-content"></div>
+</div>
+
+<!-- Bottom Navigation (Mobile) -->
+<nav class="leadio-bottom-nav" id="leadio-bottom-nav">
+    <button type="button" class="leadio-nav-item active" data-stage="incoming"><i data-lucide="inbox"></i><span class="leadio-nav-label">Lead</span><span class="leadio-nav-badge" data-badge="incoming">12</span></button>
+    <button type="button" class="leadio-nav-item" data-stage="discovery"><i data-lucide="phone"></i><span class="leadio-nav-label">Discovery</span><span class="leadio-nav-badge" data-badge="discovery">5</span></button>
+    <button type="button" class="leadio-nav-item" data-stage="analysis"><i data-lucide="file-text"></i><span class="leadio-nav-label">Analysis</span><span class="leadio-nav-badge" data-badge="analysis">3</span></button>
+    <button type="button" class="leadio-nav-item" data-stage="follow_up"><i data-lucide="calendar-clock"></i><span class="leadio-nav-label">Sales Call</span><span class="leadio-nav-badge" data-badge="follow_up">4</span></button>
+    <button type="button" class="leadio-nav-item" id="leadio-more-toggle"><i data-lucide="more-horizontal"></i><span class="leadio-nav-label">More</span></button>
+</nav>
+
+<!-- More Menu -->
+<div class="leadio-more-menu" id="leadio-more-menu" style="display: none;">
+    <div class="leadio-more-menu-backdrop" id="leadio-more-backdrop"></div>
+    <div class="leadio-more-menu-content">
+        <div class="leadio-more-menu-header">
+            <span>Other Stages</span>
+            <button type="button" class="leadio-more-close" id="leadio-more-close"><i data-lucide="x"></i></button>
+        </div>
+        <div class="leadio-more-menu-items">
+            <button type="button" class="leadio-more-item" data-stage="quote"><i data-lucide="file-badge"></i><span>Quote</span><span class="leadio-nav-badge" data-badge="quote">2</span></button>
+            <button type="button" class="leadio-more-item" data-stage="negotiation"><i data-lucide="handshake"></i><span>Negotiation</span><span class="leadio-nav-badge" data-badge="negotiation">1</span></button>
+            <button type="button" class="leadio-more-item" data-stage="closed"><i data-lucide="check-circle"></i><span>Win</span><span class="leadio-nav-badge" data-badge="closed">8</span></button>
+            <button type="button" class="leadio-more-item" data-stage="active"><i data-lucide="zap"></i><span>Active</span><span class="leadio-nav-badge" data-badge="active">6</span></button>
+            <button type="button" class="leadio-more-item" data-stage="archived"><i data-lucide="archive"></i><span>Lost</span><span class="leadio-nav-badge" data-badge="archived">3</span></button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Lead Modal (hidden by default) -->
+<div class="leadio-add-lead-modal" id="leadio-add-lead-modal" style="display: none;">
+    <div class="leadio-add-lead-overlay" id="leadio-add-lead-overlay"></div>
+    <div class="leadio-add-lead-panel">
+        <div class="leadio-add-lead-header">
+            <h2>Add Lead</h2>
+            <button type="button" class="leadio-header-btn" id="leadio-add-lead-close"><i data-lucide="x"></i></button>
+        </div>
+        <div class="leadio-add-lead-body">
+            <form id="leadio-add-lead-form" autocomplete="off">
+                <div class="leadio-form-section"><div class="leadio-form-section-title">Name</div><div class="leadio-form-row"><div class="leadio-form-field full"><input type="text" name="name" placeholder="Full Name *" required></div></div></div>
+                <div class="leadio-form-section"><div class="leadio-form-section-title">Contact</div><div class="leadio-form-row"><div class="leadio-form-field"><input type="email" name="email" placeholder="Email *" required></div><div class="leadio-form-field"><input type="tel" name="phone" placeholder="Phone"></div></div><div class="leadio-form-row"><div class="leadio-form-field"><input type="text" name="company" placeholder="Company"></div><div class="leadio-form-field"><input type="text" name="client_location" placeholder="Location"></div></div><div class="leadio-form-row"><div class="leadio-form-field"><input type="url" name="client_website" placeholder="Website"></div><div class="leadio-form-field"><input type="text" name="client_whatsapp" placeholder="WhatsApp"></div></div></div>
+                <div class="leadio-form-section"><div class="leadio-form-section-title">Schedule</div><div class="leadio-form-row"><div class="leadio-form-field"><input type="datetime-local" name="scheduled_at"></div><div class="leadio-form-field"><input type="url" name="meet_link" placeholder="https://meet.google.com/..."></div></div></div>
+                <div class="leadio-form-section"><div class="leadio-form-section-title">Notes</div><div class="leadio-form-row"><div class="leadio-form-field full"><label class="leadio-form-label">Notes</label><textarea name="notes" rows="3" placeholder="General notes about the lead..."></textarea></div></div></div>
+                <div class="leadio-form-section"><div class="leadio-form-section-title">Financial</div><div class="leadio-form-row"><div class="leadio-form-field"><label class="leadio-form-label">Deal Value (EUR)</label><input type="number" step="0.01" name="deal_value" placeholder="0.00"></div><div class="leadio-form-field"><label class="leadio-form-label">Paid (EUR)</label><input type="number" step="0.01" name="paid" placeholder="0.00"></div></div></div>
+            </form>
+        </div>
+        <div class="leadio-add-lead-footer">
+            <button type="button" class="leadio-add-lead-cancel" id="leadio-add-lead-cancel">Cancel</button>
+            <button type="button" class="leadio-add-lead-save" id="leadio-add-lead-save">Save Lead</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- ===================== LOGIN PAGE ===================== -->
+<div class="page-container page-login" id="page-login">
+<header class="leadio-header">
+    <div class="leadio-header-inner">
+        <h1 class="leadio-header-title">Leadio</h1>
+        <div class="leadio-header-actions">
+            <button type="button" class="leadio-header-btn leadio-toggle-btn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+            <button type="button" class="leadio-header-btn leadio-toggle-btn" aria-label="Toggle language"><span class="leadio-lang-label">EN</span></button>
+        </div>
+    </div>
+</header>
+<main class="leadio-main">
+    <div class="leadio-login-container">
+        <div class="leadio-login-box">
+            <h2 class="leadio-login-title">Sign In</h2>
+            <form class="leadio-login-form">
+                <div class="leadio-form-group">
+                    <label for="log">Email or Username</label>
+                    <input type="text" name="log" id="log" required autofocus placeholder="Enter your email...">
+                </div>
+                <div class="leadio-form-group">
+                    <label for="pwd">Password</label>
+                    <div class="leadio-password-wrapper">
+                        <input type="password" name="pwd" id="pwd" required placeholder="Enter your password...">
+                        <button type="button" class="leadio-password-toggle" aria-label="Toggle password"><i data-lucide="eye"></i></button>
+                    </div>
+                </div>
+                <div class="leadio-form-row" style="margin-bottom: 24px;">
+                    <label class="leadio-checkbox"><input type="checkbox" name="rememberme"><span>Remember me</span></label>
+                    <a href="#" class="leadio-form-link">Forgot password?</a>
+                </div>
+                <button type="button" class="leadio-btn leadio-btn-primary">Sign In</button>
+            </form>
+        </div>
+    </div>
+</main>
+</div>
+
+<!-- ===================== KANBAN PAGE ===================== -->
+<div class="page-container page-kanban" id="page-kanban">
+<header class="leadio-header">
+    <div class="leadio-header-inner">
+        <h1 class="leadio-header-title">Leadio</h1>
+        <div class="leadio-header-actions">
+            <button type="button" class="leadio-header-btn leadio-toggle-btn leadio-add-lead-btn"><i data-lucide="plus"></i></button>
+            <button type="button" class="leadio-header-btn leadio-toggle-btn"><i data-lucide="moon"></i></button>
+            <button type="button" class="leadio-header-btn leadio-toggle-btn"><span class="leadio-lang-label">EN</span></button>
+            <button type="button" class="leadio-header-btn leadio-user-btn"><span class="leadio-avatar">JD</span></button>
+        </div>
+    </div>
+</header>
+<main class="leadio-main" style="padding-bottom: 0;">
+    <div class="leadio-kanban" id="leadio-kanban-demo" style="display: flex; height: calc(100vh - 96px);"></div>
+</main>
+</div>
+
+<script>
+// ========== DUMMY DATA ==========
+const DUMMY_LEADS = [
+    { id: 1, name: 'Marco Rossi', email: 'marco@techitalia.com', phone: '+39 333 1234567', company: 'TechItalia Srl', stage: 'incoming', category: 'AI', scheduled_at: '2026-02-25T10:00:00', meet_link: 'https://meet.google.com/abc-defg-hij', client_whatsapp: '+393331234567', client_telegram: '@marcorossi', client_location: 'Milan, Italy', website: 'https://techitalia.com', deal_value: 8500, paid_amount: 2500, assignee_name: 'John Doe', notes: 'Interested in AI automation for customer support. Follow up next week.', attachments: ['proposal_v2.pdf', 'requirements.docx'] },
+    { id: 2, name: 'Sarah Chen', email: 'sarah@globaltech.io', phone: '+1 555 987 6543', company: 'GlobalTech Inc', stage: 'incoming', category: 'Software Development', scheduled_at: '2026-02-26T15:30:00', meet_link: 'https://meet.google.com/xyz-abcd-efg', client_whatsapp: '+15559876543', deal_value: 12000, paid_amount: 0, assignee_name: 'Jane Smith', website: 'https://globaltech.io' },
+    { id: 3, name: 'Ahmed Al-Rashid', email: 'ahmed@dubaiventures.ae', company: 'Dubai Ventures LLC', stage: 'incoming', category: 'Website', client_location: 'Dubai, UAE', deal_value: 5500, website: 'https://dubaiventures.ae' },
+    { id: 4, name: 'Elena Petrova', email: 'elena@kreativ.de', phone: '+49 170 5551234', company: 'Kreativ GmbH', stage: 'incoming', category: 'Graphics Design', scheduled_at: '2026-02-27T09:00:00', client_location: 'Berlin, Germany', deal_value: 3200, assignee_name: 'John Doe', client_telegram: '@elena_kreativ' },
+    { id: 5, name: 'Luca Bianchi', email: 'luca@innovazione.it', company: 'Innovazione Digitale', stage: 'incoming', category: 'Content Creation', deal_value: 4500, client_whatsapp: '+39345678901' },
+    { id: 6, name: 'Yuki Tanaka', email: 'yuki@tokyodesign.jp', company: 'Tokyo Design Co.', stage: 'discovery', category: 'Website', scheduled_at: '2026-02-28T08:00:00', meet_link: 'https://meet.google.com/jkl-mnop-qrs', deal_value: 15000, assignee_name: 'Jane Smith', notes: 'Needs full redesign of e-commerce platform. Budget approved by board.', call_summary: 'Discussed project scope and timeline. Client prefers React-based solution.' },
+    { id: 7, name: 'Pierre Dupont', email: 'pierre@agenceparis.fr', company: 'Agence Paris', stage: 'discovery', category: 'Video Editing', deal_value: 7200, client_location: 'Paris, France' },
+    { id: 8, name: 'Isabella Garcia', email: 'isabella@startupbcn.es', company: 'Startup Barcelona', stage: 'analysis', category: 'Software Development', deal_value: 22000, assignee_name: 'John Doe', paid_amount: 5000, feasibility_status: 'feasible', feasibility_reason: 'Team has capacity and required tech stack experience.', client_location: 'Barcelona, Spain', website: 'https://startupbcn.es', notes: 'Complex SaaS platform. Needs phased approach.' },
+    { id: 9, name: 'Michael Thompson', email: 'mike@londonagency.uk', company: 'London Agency', stage: 'follow_up', category: 'AI', scheduled_at: '2026-03-01T14:00:00', meet_link: 'https://meet.google.com/tuv-wxyz-abc', deal_value: 18500, assignee_name: 'Jane Smith', call_summary: 'Second call. Client wants to integrate GPT-4 into their workflow. Budget flexible.', client_location: 'London, UK' },
+    { id: 10, name: 'Chiara Lombardi', email: 'chiara@mediagroup.it', company: 'Media Group Italia', stage: 'quote', category: 'Collaboration', deal_value: 9800, client_whatsapp: '+39331234567', attachments: ['quote_final.pdf'] },
+    { id: 11, name: 'David Mueller', email: 'david@softwarefactory.de', company: 'Software Factory', stage: 'closed', category: 'Software Development', deal_value: 35000, paid_amount: 35000, assignee_name: 'John Doe', client_location: 'Munich, Germany', website: 'https://softwarefactory.de' },
+    { id: 12, name: 'Ana Silva', email: 'ana@creativostudio.pt', company: 'Creativo Studio', stage: 'archived', category: 'Graphics Design', deal_value: 2800, client_location: 'Lisbon, Portugal' },
+];
+
+const STAGES = {
+    incoming: { label: 'Lead', icon: 'inbox' },
+    discovery: { label: 'Discovery', icon: 'phone' },
+    analysis: { label: 'Analysis', icon: 'file-text' },
+    follow_up: { label: 'Sales Call', icon: 'calendar-clock' },
+    quote: { label: 'Quote', icon: 'file-badge' },
+    negotiation: { label: 'Negotiation', icon: 'handshake' },
+    closed: { label: 'Win', icon: 'check-circle' },
+    active: { label: 'Active', icon: 'zap' },
+    archived: { label: 'Lost', icon: 'archive' },
+};
+
+const STAGE_ORDER = ['incoming','discovery','analysis','follow_up','quote','negotiation','closed','active','archived'];
+
+// ========== STATE ==========
+let currentStage = 'incoming';
+let currentView = 'cards';
+
+// ========== HELPERS ==========
+function escapeHtml(str) { if (!str) return ''; const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
+function getInitials(name) { if (!name) return '?'; const p = name.trim().split(/\s+/); return p.length >= 2 ? (p[0][0] + p[1][0]).toUpperCase() : name.substring(0,2).toUpperCase(); }
+function formatCurrency(v) { const n = parseFloat(v); return isNaN(n) ? '' : 'EUR ' + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
+function formatDate(d) { return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+function formatTime(d) { return new Date(d).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }); }
+
+// ========== PAGE NAVIGATION ==========
+function showPage(page) {
+    document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    if (page === 'kanban') renderKanbanDemo();
+    // Show/hide bottom nav
+    const bn = document.getElementById('leadio-bottom-nav');
+    const mm = document.getElementById('leadio-more-menu');
+    if (page === 'dashboard') { if (bn) bn.style.display = ''; }
+    else { if (bn) bn.style.display = 'none'; if (mm) mm.style.display = 'none'; }
+}
+
+function backToDefaultView() {
+    showPage('dashboard');
+    document.body.setAttribute('data-view', 'cards');
+    document.querySelectorAll('.leadio-view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === 'cards'));
+    document.getElementById('leadio-table').style.display = 'none';
+}
+
+// ========== RENDER LEAD CARDS ==========
+function renderLeads(stage) {
+    currentStage = stage;
+    const list = document.getElementById('leadio-leads-list');
+    const leads = DUMMY_LEADS.filter(l => l.stage === stage);
+
+    // Update summary
+    const summaryEl = document.querySelector('.leadio-stage-summary');
+    if (summaryEl) {
+        let total = 0, count = 0;
+        leads.forEach(l => { if (l.deal_value) { total += l.deal_value; count++; } });
+        const avg = count > 0 ? total / count : 0;
+        summaryEl.querySelector('.leadio-summary-stage').textContent = STAGES[stage]?.label || stage;
+        summaryEl.querySelector('.leadio-summary-count').textContent = leads.length + ' lead' + (leads.length !== 1 ? 's' : '');
+        const stats = summaryEl.querySelectorAll('.leadio-summary-value');
+        if (stats[0]) stats[0].textContent = formatCurrency(total) || 'EUR 0';
+        if (stats[1]) stats[1].textContent = count;
+        if (stats[2]) stats[2].textContent = formatCurrency(avg) || 'EUR 0';
+    }
+
+    if (!leads.length) {
+        list.innerHTML = '<div class="leadio-empty"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg><h3 class="leadio-empty-title">No leads found</h3><p class="leadio-empty-text">Leads will appear here</p></div>';
+        return;
+    }
+
+    list.innerHTML = leads.map(lead => {
+        const scheduleHtml = lead.scheduled_at ?
+            `<div class="leadio-lead-schedule"><i data-lucide="calendar"></i><span class="leadio-schedule-date">${formatDate(lead.scheduled_at)}</span><span class="fi fi-it leadio-tz-flag"></span><span class="leadio-tz-time">${formatTime(lead.scheduled_at)}</span></div>` : '';
+        return `
+        <div class="leadio-lead-card" data-id="${lead.id}" onclick="openDetail(${lead.id})">
+            <div class="leadio-lead-header">
+                <div class="leadio-lead-info">
+                    <div class="leadio-lead-name">${escapeHtml(lead.name)}</div>
+                    <div class="leadio-lead-company">${escapeHtml(lead.company || lead.email)}</div>
+                </div>
+                <div class="leadio-lead-actions" onclick="event.stopPropagation()">
+                    ${lead.client_whatsapp ? `<a href="#" class="leadio-action-btn leadio-action-whatsapp" data-tooltip="WhatsApp"><i data-lucide="message-circle"></i></a>` : ''}
+                    ${lead.client_telegram ? `<a href="#" class="leadio-action-btn leadio-action-telegram" data-tooltip="Telegram"><i data-lucide="send"></i></a>` : ''}
+                    ${lead.meet_link ? `<a href="#" class="leadio-action-btn leadio-action-meet active" data-tooltip="Join Meeting"><i data-lucide="video"></i></a><button class="leadio-action-btn" data-tooltip="Copy link"><i data-lucide="copy"></i></button>` : ''}
+                </div>
+            </div>
+            ${scheduleHtml}
+            <div class="leadio-lead-footer">
+                ${lead.category ? `<span class="leadio-lead-tag">${escapeHtml(lead.category)}</span>` : ''}
+                ${lead.deal_value ? `<span class="leadio-lead-price">${formatCurrency(lead.deal_value)}</span>` : ''}
+                <span class="leadio-lead-stage" data-stage="${lead.stage}">${STAGES[lead.stage]?.label || lead.stage}</span>
+            </div>
+        </div>`;
+    }).join('');
+
+    lucide.createIcons();
+
+    // Update table
+    renderTable(leads);
+}
+
+// ========== RENDER TABLE ==========
+function renderTable(leads) {
+    const tbody = document.getElementById('leadio-table-body');
+    if (!tbody) return;
+    tbody.innerHTML = leads.map(lead => `
+        <div class="leadio-table-row" onclick="openDetail(${lead.id})">
+            <div class="leadio-table-cell"><div class="leadio-table-name"><div class="leadio-table-avatar">${getInitials(lead.name)}</div><div class="leadio-table-info"><div class="leadio-table-info-name">${escapeHtml(lead.name)}</div><div class="leadio-table-info-company">${escapeHtml(lead.company || '')}</div></div></div></div>
+            <div class="leadio-table-cell leadio-table-cell-muted">${escapeHtml(lead.email || '-')}</div>
+            <div class="leadio-table-cell">${escapeHtml(lead.category || '-')}</div>
+            <div class="leadio-table-cell leadio-table-cell-muted">${lead.scheduled_at ? formatDate(lead.scheduled_at) : '-'}</div>
+            <div class="leadio-table-cell"><span class="leadio-lead-stage" data-stage="${lead.stage}">${STAGES[lead.stage]?.label || lead.stage}</span></div>
+        </div>
+    `).join('');
+}
+
+// ========== DETAIL PANEL ==========
+function openDetail(id) {
+    const lead = DUMMY_LEADS.find(l => l.id === id);
+    if (!lead) return;
+    const detail = document.getElementById('leadio-detail');
+    document.getElementById('leadio-detail-title').textContent = lead.name;
+
+    // Find next stage
+    const idx = STAGE_ORDER.indexOf(lead.stage);
+    const nextStage = idx < STAGE_ORDER.length - 1 ? STAGE_ORDER[idx + 1] : null;
+    document.getElementById('leadio-move-next-label').textContent = nextStage ? 'Move to ' + STAGES[nextStage].label : 'Final Stage';
+
+    document.getElementById('leadio-detail-content').innerHTML = `
+        ${lead.assignee_name ? `
+        <div class="leadio-detail-card leadio-collapsible expanded" data-section="owner">
+            <div class="leadio-card-header leadio-collapsible-toggle" onclick="toggleCollapse(this)"><span>Owner</span><i data-lucide="chevron-down" class="leadio-collapse-icon"></i></div>
+            <div class="leadio-collapsible-content">
+                <div class="leadio-detail-row"><i data-lucide="user-check"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Assigned To</div><div class="leadio-detail-row-value">${escapeHtml(lead.assignee_name)}</div></div></div>
+            </div>
+        </div>` : ''}
+        <div class="leadio-detail-card leadio-collapsible expanded" data-section="contact">
+            <div class="leadio-card-header leadio-collapsible-toggle" onclick="toggleCollapse(this)"><span>Contact</span><i data-lucide="chevron-down" class="leadio-collapse-icon"></i></div>
+            <div class="leadio-collapsible-content">
+                <div class="leadio-detail-row"><i data-lucide="user"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Full Name</div><div class="leadio-detail-row-value">${escapeHtml(lead.name)}</div></div></div>
+                <div class="leadio-detail-row"><i data-lucide="mail"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Email</div><div class="leadio-detail-row-value"><a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></div></div></div>
+                <div class="leadio-detail-row"><i data-lucide="phone"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Phone</div><div class="leadio-detail-row-value">${escapeHtml(lead.phone || '-')}</div></div></div>
+                <div class="leadio-detail-row"><i data-lucide="building"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Company</div><div class="leadio-detail-row-value">${escapeHtml(lead.company || '-')}</div></div></div>
+                <div class="leadio-detail-row"><i data-lucide="map-pin"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Location</div><div class="leadio-detail-row-value">${escapeHtml(lead.client_location || '-')}</div></div></div>
+                ${lead.website ? `<div class="leadio-detail-row"><i data-lucide="globe"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Website</div><div class="leadio-detail-row-value"><a href="${escapeHtml(lead.website)}" target="_blank">${escapeHtml(lead.website)}</a></div></div></div>` : ''}
+                ${lead.client_whatsapp ? `<div class="leadio-detail-row"><i data-lucide="message-circle"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">WhatsApp</div><div class="leadio-detail-row-value"><a href="https://wa.me/${escapeHtml(lead.client_whatsapp.replace(/[^0-9]/g,''))}" target="_blank">${escapeHtml(lead.client_whatsapp)}</a></div></div></div>` : ''}
+                ${lead.client_telegram ? `<div class="leadio-detail-row"><i data-lucide="send"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Telegram</div><div class="leadio-detail-row-value">${escapeHtml(lead.client_telegram)}</div></div></div>` : ''}
+                <div class="leadio-detail-row"><i data-lucide="tag"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Category</div><div class="leadio-detail-row-value">${escapeHtml(lead.category || 'No category')}</div></div></div>
+            </div>
+        </div>
+        ${lead.deal_value ? `
+        <div class="leadio-detail-card leadio-collapsible expanded" data-section="financial">
+            <div class="leadio-card-header leadio-collapsible-toggle" onclick="toggleCollapse(this)"><span>Financial</span><i data-lucide="chevron-down" class="leadio-collapse-icon"></i></div>
+            <div class="leadio-collapsible-content">
+                <div class="leadio-detail-row"><i data-lucide="euro"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Deal Value</div><div class="leadio-detail-row-value">${formatCurrency(lead.deal_value)}</div></div></div>
+                <div class="leadio-detail-row"><i data-lucide="check-circle"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Paid</div><div class="leadio-detail-row-value">${formatCurrency(lead.paid_amount || 0)}</div></div></div>
+                <div class="leadio-detail-row"><i data-lucide="clock"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Due</div><div class="leadio-detail-row-value">${formatCurrency((lead.deal_value || 0) - (lead.paid_amount || 0))}</div></div></div>
+            </div>
+        </div>` : ''}
+        <div class="leadio-detail-card leadio-collapsible ${lead.notes ? 'expanded' : 'collapsed'}" data-section="notes">
+            <div class="leadio-card-header leadio-collapsible-toggle" onclick="toggleCollapse(this)"><span>Notes</span><i data-lucide="chevron-down" class="leadio-collapse-icon"></i></div>
+            <div class="leadio-collapsible-content">
+                <div class="leadio-detail-row"><i data-lucide="sticky-note"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Notes</div><div class="leadio-detail-row-value" ${!lead.notes ? 'style="color:var(--text-muted);font-style:italic"' : ''}>${lead.notes ? escapeHtml(lead.notes) : 'No notes yet'}</div></div></div>
+            </div>
+        </div>
+        ${lead.scheduled_at ? `
+        <div class="leadio-detail-card leadio-collapsible expanded" data-section="schedule">
+            <div class="leadio-card-header leadio-collapsible-toggle" onclick="toggleCollapse(this)"><span>Schedule</span><i data-lucide="chevron-down" class="leadio-collapse-icon"></i></div>
+            <div class="leadio-collapsible-content">
+                <div class="leadio-detail-row"><i data-lucide="calendar"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Scheduled</div><div class="leadio-detail-row-value">${formatDate(lead.scheduled_at)} at ${formatTime(lead.scheduled_at)}</div></div></div>
+                ${lead.meet_link ? `<div class="leadio-detail-row"><i data-lucide="video"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Meet Link</div><div class="leadio-detail-row-value"><a href="${escapeHtml(lead.meet_link)}" target="_blank">${escapeHtml(lead.meet_link)}</a></div></div></div>` : ''}
+            </div>
+        </div>` : ''}
+        ${lead.call_summary ? `
+        <div class="leadio-detail-card leadio-collapsible expanded" data-section="call-summary">
+            <div class="leadio-card-header leadio-collapsible-toggle" onclick="toggleCollapse(this)"><span>Call Summary</span><i data-lucide="chevron-down" class="leadio-collapse-icon"></i></div>
+            <div class="leadio-collapsible-content">
+                <div class="leadio-detail-row"><i data-lucide="file-text"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Summary</div><div class="leadio-detail-row-value">${escapeHtml(lead.call_summary)}</div></div></div>
+            </div>
+        </div>` : ''}
+        ${lead.feasibility_status ? `
+        <div class="leadio-detail-card leadio-collapsible expanded" data-section="feasibility">
+            <div class="leadio-card-header leadio-collapsible-toggle" onclick="toggleCollapse(this)"><span>Feasibility</span><i data-lucide="chevron-down" class="leadio-collapse-icon"></i></div>
+            <div class="leadio-collapsible-content">
+                <div class="leadio-detail-row"><i data-lucide="shield-check"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Status</div><div class="leadio-detail-row-value" style="text-transform:capitalize">${escapeHtml(lead.feasibility_status)}</div></div></div>
+                ${lead.feasibility_reason ? `<div class="leadio-detail-row"><i data-lucide="info"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">Reason</div><div class="leadio-detail-row-value">${escapeHtml(lead.feasibility_reason)}</div></div></div>` : ''}
+            </div>
+        </div>` : ''}
+        ${lead.attachments && lead.attachments.length ? `
+        <div class="leadio-detail-card leadio-collapsible expanded" data-section="attachments">
+            <div class="leadio-card-header leadio-collapsible-toggle" onclick="toggleCollapse(this)"><span>Attachments</span><i data-lucide="chevron-down" class="leadio-collapse-icon"></i></div>
+            <div class="leadio-collapsible-content">
+                ${lead.attachments.map(a => `<div class="leadio-detail-row"><i data-lucide="paperclip"></i><div class="leadio-detail-row-content"><div class="leadio-detail-row-label">File</div><div class="leadio-detail-row-value"><a href="#" onclick="event.preventDefault()">${escapeHtml(a)}</a></div></div></div>`).join('')}
+            </div>
+        </div>` : ''}
+    `;
+    detail.classList.add('active');
+    lucide.createIcons();
+}
+
+function closeDetail() {
+    document.getElementById('leadio-detail').classList.remove('active');
+}
+
+function toggleCollapse(header) {
+    const card = header.closest('.leadio-collapsible');
+    card.classList.toggle('expanded');
+    card.classList.toggle('collapsed');
+}
+
+// ========== KANBAN DEMO ==========
+function renderKanbanDemo() {
+    const el = document.getElementById('leadio-kanban-demo');
+    if (!el) return;
+
+    const grouped = {};
+    STAGE_ORDER.forEach(s => grouped[s] = []);
+    DUMMY_LEADS.forEach(l => { if (grouped[l.stage]) grouped[l.stage].push(l); });
+
+    el.innerHTML = `
+    <div class="leadio-kanban-topbar">
+        <div class="leadio-kanban-search"><i data-lucide="search" class="leadio-kanban-search-icon"></i><input type="text" class="leadio-kanban-search-input" placeholder="Search contacts..."></div>
+        <button type="button" class="leadio-kanban-back-btn"><i data-lucide="undo-2"></i><span>Default view</span></button>
+    </div>
+    <div class="leadio-kanban-columns">
+        ${STAGE_ORDER.map(stageKey => {
+            const stageInfo = STAGES[stageKey];
+            const stageLeads = grouped[stageKey] || [];
+            return `<div class="leadio-kanban-column" data-stage="${stageKey}">
+                <div class="leadio-kanban-column-header" data-stage="${stageKey}">
+                    <i data-lucide="${stageInfo.icon}"></i>
+                    <span class="leadio-kanban-column-label">${stageInfo.label}</span>
+                    <span class="leadio-kanban-column-count">${stageLeads.length}</span>
+                </div>
+                <div class="leadio-kanban-cards">
+                    ${stageLeads.length ? stageLeads.map(lead => `
+                    <div class="leadio-kanban-card" onclick="openDetail(${lead.id})">
+                        <div class="leadio-kanban-card-top">
+                            <div class="leadio-kanban-card-avatar">${getInitials(lead.name)}</div>
+                            <div class="leadio-kanban-card-info">
+                                <div class="leadio-kanban-card-name">${escapeHtml(lead.name)}</div>
+                                ${lead.company ? `<div class="leadio-kanban-card-company">${escapeHtml(lead.company)}</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="leadio-kanban-card-bottom">
+                            ${lead.category ? `<span class="leadio-kanban-card-tag">${escapeHtml(lead.category)}</span>` : ''}
+                            ${lead.assignee_name ? `<span class="leadio-kanban-card-owner"><i data-lucide="user-check"></i>${escapeHtml(lead.assignee_name)}</span>` : ''}
+                            ${lead.deal_value ? `<span class="leadio-kanban-card-value">${formatCurrency(lead.deal_value)}</span>` : ''}
+                        </div>
+                    </div>`).join('') : '<div class="leadio-kanban-empty">No leads</div>'}
+                </div>
+            </div>`;
+        }).join('')}
+    </div>`;
+    lucide.createIcons();
+    // Wire up "Default view" button
+    const backBtn = el.querySelector('.leadio-kanban-back-btn');
+    if (backBtn) backBtn.addEventListener('click', backToDefaultView);
+}
+
+// ========== NAV INTERACTION ==========
+function setActiveNav(stage) {
+    currentStage = stage;
+    // Bottom nav
+    document.querySelectorAll('#leadio-bottom-nav .leadio-nav-item[data-stage]').forEach(b => b.classList.toggle('active', b.dataset.stage === stage));
+    // Top nav
+    document.querySelectorAll('#leadio-top-nav .leadio-top-nav-item[data-stage]').forEach(b => b.classList.toggle('active', b.dataset.stage === stage));
+    // More menu
+    document.querySelectorAll('#leadio-more-menu .leadio-more-item[data-stage]').forEach(b => b.classList.toggle('active', b.dataset.stage === stage));
+    // Header title
+    const title = document.getElementById('leadio-header-title');
+    if (title && STAGES[stage]) title.textContent = STAGES[stage].label;
+    renderLeads(stage);
+}
+
+// ========== EVENT BINDINGS ==========
+document.addEventListener('DOMContentLoaded', function() {
+    // Bottom nav
+    document.querySelectorAll('#leadio-bottom-nav .leadio-nav-item[data-stage]').forEach(b => b.addEventListener('click', () => { setActiveNav(b.dataset.stage); closeMoreMenu(); }));
+    // Top nav
+    document.querySelectorAll('#leadio-top-nav .leadio-top-nav-item[data-stage]').forEach(b => b.addEventListener('click', () => setActiveNav(b.dataset.stage)));
+    // More menu items
+    document.querySelectorAll('#leadio-more-menu .leadio-more-item[data-stage]').forEach(b => b.addEventListener('click', () => { setActiveNav(b.dataset.stage); closeMoreMenu(); }));
+
+    // More toggle
+    document.getElementById('leadio-more-toggle')?.addEventListener('click', () => {
+        const mm = document.getElementById('leadio-more-menu');
+        mm.style.display = mm.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('leadio-more-backdrop')?.addEventListener('click', closeMoreMenu);
+    document.getElementById('leadio-more-close')?.addEventListener('click', closeMoreMenu);
+
+    // User menu
+    document.getElementById('leadio-user-toggle')?.addEventListener('click', () => {
+        const um = document.getElementById('leadio-user-menu');
+        um.style.display = um.style.display === 'none' ? 'block' : 'none';
+    });
+    document.addEventListener('click', (e) => {
+        const um = document.getElementById('leadio-user-menu');
+        const ut = document.getElementById('leadio-user-toggle');
+        if (um && ut && !um.contains(e.target) && !ut.contains(e.target)) um.style.display = 'none';
+    });
+
+    // Theme toggle
+    document.getElementById('leadio-theme-toggle')?.addEventListener('click', () => {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme') || 'light';
+        const next = current === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('leadio_theme', next);
+        const icon = document.getElementById('leadio-theme-icon');
+        if (icon) { icon.setAttribute('data-lucide', next === 'dark' ? 'sun' : 'moon'); lucide.createIcons(); }
+        document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#0F172A' : '#FFFFFF';
+    });
+
+    // Detail close
+    document.getElementById('leadio-detail-close')?.addEventListener('click', closeDetail);
+
+    // Add Lead modal
+    document.getElementById('leadio-add-lead-btn')?.addEventListener('click', () => { document.getElementById('leadio-add-lead-modal').style.display = 'flex'; lucide.createIcons(); });
+    document.getElementById('leadio-add-lead-close')?.addEventListener('click', () => document.getElementById('leadio-add-lead-modal').style.display = 'none');
+    document.getElementById('leadio-add-lead-cancel')?.addEventListener('click', () => document.getElementById('leadio-add-lead-modal').style.display = 'none');
+    document.getElementById('leadio-add-lead-overlay')?.addEventListener('click', () => document.getElementById('leadio-add-lead-modal').style.display = 'none');
+
+    // View toggle
+    document.querySelectorAll('.leadio-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const view = btn.dataset.view;
+            document.body.setAttribute('data-view', view);
+            document.querySelectorAll('.leadio-view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+            if (view === 'table') document.getElementById('leadio-table').style.display = 'block';
+            else document.getElementById('leadio-table').style.display = 'none';
+            if (view === 'kanban') { showPage('kanban'); }
+        });
+    });
+
+    // Search
+    let debounce;
+    document.getElementById('leadio-search-input')?.addEventListener('input', (e) => {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => {
+            const q = e.target.value.trim().toLowerCase();
+            const list = document.getElementById('leadio-leads-list');
+            if (!q) { renderLeads(currentStage); return; }
+            const matches = DUMMY_LEADS.filter(l => (l.name||'').toLowerCase().includes(q) || (l.company||'').toLowerCase().includes(q) || (l.email||'').toLowerCase().includes(q) || (l.category||'').toLowerCase().includes(q));
+            if (!matches.length) { list.innerHTML = '<div class="leadio-empty"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><h3 class="leadio-empty-title">No results</h3><p class="leadio-empty-text">Try a different search</p></div>'; return; }
+            list.innerHTML = matches.map(lead => `<div class="leadio-lead-card" onclick="openDetail(${lead.id})"><div class="leadio-lead-header"><div class="leadio-lead-info"><div class="leadio-lead-name">${escapeHtml(lead.name)}</div><div class="leadio-lead-company">${escapeHtml(lead.company || lead.email)}</div></div></div><div class="leadio-lead-footer">${lead.category ? `<span class="leadio-lead-tag">${escapeHtml(lead.category)}</span>` : ''}${lead.deal_value ? `<span class="leadio-lead-price">${formatCurrency(lead.deal_value)}</span>` : ''}<span class="leadio-lead-stage" data-stage="${lead.stage}">${STAGES[lead.stage]?.label || lead.stage}</span></div></div>`).join('');
+            lucide.createIcons();
+        }, 300);
+    });
+
+    // Initialize
+    renderLeads('incoming');
+    lucide.createIcons();
+});
+
+function closeMoreMenu() { const mm = document.getElementById('leadio-more-menu'); if (mm) mm.style.display = 'none'; }
+</script>
+</body>
+</html>

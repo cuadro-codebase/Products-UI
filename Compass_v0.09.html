@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuadro Compass | Branding & Strategy Workspace</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        compass: {
+                            bg: '#F0F4F8',
+                            surface: '#ffffff', 
+                            text: '#334155',
+                            dark: '#1e293b',
+                            secondary: '#64748b',
+                            muted: '#94a3b8',
+                            accent: '#e2e8f0',
+                            brand: '#131c2f', // New User Color
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(148, 163, 184, 0.15)',
+                        'inner-light': 'inset 0 2px 0 rgba(255, 255, 255, 0.7)',
+                        'floating': '0 25px 50px -12px rgba(19, 28, 47, 0.15)', // Adjusted shadow color
+                        'glow': '0 0 20px rgba(255, 255, 255, 0.5)',
+                        'brand-glow': '0 4px 14px 0 rgba(19, 28, 47, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            background-color: #F0F4F8; 
+            color: #334155; 
+            
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(226, 232, 240, 0.6) 0%, transparent 40%),
+                radial-gradient(circle at 100% 0%, rgba(203, 213, 225, 0.5) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(241, 245, 249, 0.5) 0%, transparent 40%),
+                linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+            background-attachment: fixed;
+            background-size: 100% 100%;
+        }
+        
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(241, 245, 249, 0.4) 100%);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 20px 40px -10px rgba(19, 28, 47, 0.08),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            border-radius: 28px;
+        }
+
+        .glass-panel:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 250, 252, 0.5) 100%);
+            transform: translateY(-3px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 
+                0 25px 50px -12px rgba(19, 28, 47, 0.12),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .glass-header {
+            background: transparent;
+            backdrop-filter: none;
+            border-bottom: none;
+        }
+
+        #sidebar-container {
+            padding: 24px 0 24px 24px;
+        }
+
+        #sidebar {
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0.8) 0%, rgba(241, 245, 249, 0.6) 100%);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 36px;
+            box-shadow: 0 20px 50px rgba(19, 28, 47, 0.08);
+            transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            height: calc(100vh - 48px);
+        }
+
+        .nav-item { 
+            color: #64748b; 
+            transition: all 0.3s ease; 
+            border-radius: 999px;
+            margin-bottom: 6px;
+            border: 1px solid transparent;
+        }
+        
+        .nav-item:hover { 
+            background: rgba(255, 255, 255, 0.6); 
+            color: #131c2f; 
+            box-shadow: 0 4px 15px rgba(19, 28, 47, 0.05);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .nav-item.active { 
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            color: #131c2f; 
+            font-weight: 700; 
+            box-shadow: 
+                0 8px 20px rgba(19, 28, 47, 0.08),
+                inset 0 1px 0 rgba(255,255,255,1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        #focus-overlay {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            visibility: hidden;
+            opacity: 0;
+            transform: scale(1.02);
+        }
+        
+        #focus-overlay.focus-active {
+            visibility: visible;
+            opacity: 1;
+            transform: scale(1);
+            backdrop-filter: blur(40px);
+        }
+
+        input, select, textarea {
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(255,255,255,0.5) !important;
+            box-shadow: inset 0 2px 4px rgba(148, 163, 184, 0.05) !important;
+            color: #334155 !important;
+            border-radius: 20px !important;
+            transition: all 0.3s !important;
+        }
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+            background-position: right 0.75rem center !important;
+            background-repeat: no-repeat !important;
+            background-size: 1.2em 1.2em !important;
+            padding-right: 2.5rem !important;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            box-shadow: 
+                0 8px 20px rgba(19, 28, 47, 0.08), 
+                inset 0 0 0 1px #94a3b8 !important;
+            outline: none !important;
+            border-color: #ffffff !important;
+        }
+        
+        input::placeholder, textarea::placeholder { color: #94a3b8 !important; }
+
+        .chart-container { position: relative; width: 100%; height: 250px; }
+
+        #sidebar.collapsed { width: 6rem; }
+        #sidebar.collapsed .sidebar-text,
+        #sidebar.collapsed .sidebar-pomo-full { display: none; opacity: 0; }
+        #sidebar.collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+        #sidebar.collapsed .sidebar-pomo-mini { display: flex; }
+        
+        #sidebar.collapsed .sidebar-main-content {
+            padding-left: 0;
+            padding-right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        #sidebar.collapsed .sidebar-logo-container {
+            justify-content: center;
+            width: 100%;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        
+        #sidebar.collapsed .user-profile-section {
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0;
+            margin-right: 0;
+            justify-content: center;
+        }
+
+        #sidebar-toggle-icon { transition: transform 0.3s; }
+        #sidebar.collapsed #sidebar-toggle-icon { transform: rotate(180deg); }
+
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active{
+            -webkit-box-shadow: 0 0 0 30px #f1f5f9 inset !important;
+            -webkit-text-fill-color: #334155 !important;
+        }
+
+        .kanban-column.drag-over { 
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), rgba(241, 245, 249, 0.4));
+            border-radius: 28px; 
+            box-shadow: inset 0 0 0 1px rgba(19, 28, 47, 0.1); 
+        }
+        .task-card.dragging { opacity: 0.7; transform: scale(0.98); box-shadow: 0 0 0 2px #64748b; }
+        
+        .modal-enter { animation: modalPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h1, h2, h3, h4, h5, h6 { letter-spacing: -0.025em; }
+        .tracking-widest { letter-spacing: 0.08em; }
+        
+        .btn-gradient-primary {
+            background: linear-gradient(135deg, #131c2f 0%, #1e293b 100%); /* New Color */
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(19, 28, 47, 0.3);
+        }
+        .btn-gradient-primary:hover {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            box-shadow: 0 6px 20px rgba(19, 28, 47, 0.2);
+        }
+        
+        .btn-gradient-light {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(255,255,255,0.8);
+            color: #475569;
+        }
+        .btn-gradient-light:hover {
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            color: #131c2f;
+            border-color: #cbd5e1;
+        }
+
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #131c2f;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #131c2f;
+        }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden selection:bg-slate-200 selection:text-slate-900">
+
+    <!-- SIDEBAR NAV -->
+    <div id="sidebar-container" class="hidden lg:block h-screen flex-shrink-0 z-50">
+        <aside id="sidebar" class="w-80 flex flex-col relative group">
+            <button onclick="app.toggleSidebar()" class="absolute -right-4 top-10 w-9 h-9 bg-white border border-slate-100 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-800 shadow-soft z-50 hover:scale-110 transition-transform">
+                <i id="sidebar-toggle-icon" class="fa-solid fa-chevron-left text-[10px]"></i>
+            </button>
+
+            <div class="sidebar-main-content p-8">
+                <div class="sidebar-logo-container flex items-center gap-4 mb-12 overflow-hidden">
+                    <div class="w-12 h-12 bg-gradient-to-br from-white to-slate-50 rounded-2xl flex items-center justify-center text-slate-800 shadow-soft border border-white shrink-0">
+                        <i class="fa-solid fa-compass text-2xl text-transparent bg-clip-text bg-gradient-to-br from-compass-brand to-slate-800"></i>
+                    </div>
+                    <div class="sidebar-text">
+                        <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">CUADRO</h1>
+                        <p class="text-[11px] font-bold text-slate-600 uppercase -mt-0.5 tracking-widest">Compass</p>
+                    </div>
+                </div>
+
+                <nav class="space-y-3">
+                    <button onclick="app.navigate('home')" id="nav-home" class="nav-item active w-full flex items-center gap-4 px-6 py-4 text-sm font-medium text-left group" title="Home">
+                        <i class="fa-solid fa-house-chimney w-5 text-center shrink-0"></i> <span class="sidebar-text whitespace-nowrap">Home</span>
+                    </button>
+                    <button onclick="app.navigate('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center gap-4 px-6 py-4 text-sm font-medium text-left group" title="Dashboard">
+                        <i class="fa-solid fa-chart-pie w-5 text-center shrink-0"></i> <span class="sidebar-text whitespace-nowrap">Dashboard</span>
+                    </button>
+                    <button onclick="app.navigate('command')" id="nav-command" class="nav-item w-full flex items-center gap-4 px-6 py-4 text-sm font-medium text-left group" title="Command Center">
+                        <i class="fa-solid fa-folder-tree w-5 text-center shrink-0"></i> <span class="sidebar-text whitespace-nowrap">Command Center</span>
+                    </button>
+                    <button onclick="app.navigate('tasks')" id="nav-tasks" class="nav-item w-full flex items-center gap-4 px-6 py-4 text-sm font-medium text-left group" title="Task Board">
+                        <i class="fa-solid fa-diagram-project w-5 text-center shrink-0"></i> <span class="sidebar-text whitespace-nowrap">Task Board</span>
+                    </button>
+                    <button onclick="app.navigate('calendar')" id="nav-calendar" class="nav-item w-full flex items-center gap-4 px-6 py-4 text-sm font-medium text-left group" title="Calendar">
+                        <i class="fa-solid fa-calendar-day w-5 text-center shrink-0"></i> <span class="sidebar-text whitespace-nowrap">Calendar</span>
+                    </button>
+                    <button onclick="app.navigate('tools')" id="nav-tools" class="nav-item w-full flex items-center gap-4 px-6 py-4 text-sm font-medium text-left group" title="Tools">
+                        <i class="fa-solid fa-screwdriver-wrench w-5 text-center shrink-0"></i> <span class="sidebar-text whitespace-nowrap">Tools</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- POMODORO COMPONENT -->
+            <div class="mt-auto m-6">
+                <div class="sidebar-pomo-full glass-panel !bg-gradient-to-b !from-white/30 !to-white/10 p-6 shadow-sm border border-white/30">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Focus Mode</span>
+                        <div class="w-2 h-2 rounded-full bg-compass-brand shadow-brand-glow"></div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <select id="pomo-task-select" onchange="pomo.checkCustomTask(this.value)" class="w-full text-[11px] font-bold py-2.5 px-3 rounded-2xl cursor-pointer truncate shadow-sm">
+                            <!-- Populated by JS -->
+                        </select>
+                        <div id="pomo-custom-task-input-container" class="mt-2 hidden">
+                            <input type="text" id="pomo-custom-task-val" placeholder="What are you working on?" class="w-full text-xs p-2.5 rounded-2xl bg-white/50 border border-white/50 shadow-inner focus:outline-none focus:ring-1 focus:ring-compass-brand transition-all">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <select id="pomo-duration" onchange="pomo.setPreset(this.value)" class="w-full text-[11px] font-bold py-2.5 px-3 rounded-2xl cursor-pointer shadow-sm">
+                            <option value="15">15 Minutes (Sprint)</option>
+                            <option value="30" selected>30 Minutes (Deep)</option>
+                            <option value="60">60 Minutes (Strategy)</option>
+                            <option value="custom">Custom Minutes...</option>
+                        </select>
+                        <div id="custom-time-input" class="mt-2 hidden">
+                            <input type="number" id="pomo-custom-val" placeholder="Minutes" class="w-full text-xs p-2 rounded-2xl">
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-6">
+                        <div id="pomo-time" class="text-5xl font-light text-slate-700 tabular-nums tracking-tighter">30:00</div>
+                    </div>
+                    
+                    <div class="flex gap-3">
+                        <button onclick="pomo.toggle()" id="pomo-control" class="flex-1 btn-gradient-primary py-3.5 rounded-2xl text-xs font-bold hover:shadow-lg hover:-translate-y-0.5 transition-all active:scale-95 shadow-md">START FOCUS</button>
+                        <button onclick="pomo.reset()" class="w-12 btn-gradient-light rounded-2xl flex items-center justify-center text-slate-400 hover:text-compass-brand hover:shadow-md transition-all"><i class="fa-solid fa-rotate-left"></i></button>
+                    </div>
+                </div>
+
+                <div class="sidebar-pomo-mini hidden flex-col items-center justify-center gap-2 py-6 bg-white/20 rounded-[2rem] cursor-pointer hover:bg-white/40 transition border border-white/30" onclick="app.toggleSidebar()" title="Expand to use Focus Mode">
+                    <i class="fa-solid fa-bolt-lightning text-slate-400"></i>
+                    <span id="pomo-time-mini" class="text-[10px] font-bold text-slate-500">30:00</span>
+                </div>
+            </div>
+
+            <!-- User Profile / Menu Trigger Container -->
+            <div class="relative mx-3 mb-4 group" id="user-menu-container">
+                <!-- Pop-up Menu -->
+                <div id="user-menu-popup" class="absolute bottom-0 left-full ml-3 w-60 glass-panel !bg-white/80 backdrop-blur-xl p-2 hidden flex-col gap-1 shadow-floating z-[60] origin-bottom-left animate-in fade-in slide-in-from-left-2 duration-200 border border-white/60">
+                    <button onclick="app.openSettings('profile')" class="w-full text-left px-4 py-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-white hover:text-slate-900 transition flex items-center gap-3">
+                        <i class="fa-regular fa-user w-4 text-center"></i> Account Settings
+                    </button>
+                    <button onclick="app.openSettings('integrations')" class="w-full text-left px-4 py-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-white hover:text-slate-900 transition flex items-center gap-3">
+                        <i class="fa-solid fa-plug w-4 text-center"></i> Integrations
+                    </button>
+                    <div class="h-px bg-slate-200/50 mx-2 my-1"></div>
+                    <button onclick="app.logout()" class="w-full text-left px-4 py-3 rounded-2xl text-xs font-bold text-rose-500 hover:bg-rose-50 transition flex items-center gap-3">
+                        <i class="fa-solid fa-arrow-right-from-bracket w-4 text-center"></i> Log Out
+                    </button>
+                </div>
+
+                <!-- Profile Button -->
+                <button onclick="app.toggleUserMenu(event)" class="user-profile-section w-full p-4 rounded-[2rem] border border-transparent hover:border-white/50 hover:bg-white/40 transition-all flex items-center gap-4 overflow-hidden text-left relative cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-100/50 to-white/50 flex items-center justify-center font-bold text-slate-600 overflow-hidden border border-white/50 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="https://ui-avatars.com/api/?name=Gray&background=eef3f8&color=334155" alt="User">
+                    </div>
+                    <div class="sidebar-text overflow-hidden flex-1">
+                        <p class="text-sm font-bold truncate text-slate-800 group-hover:text-slate-900">Gray</p>
+                        <p class="text-[10px] font-medium text-slate-500 truncate group-hover:text-slate-600">Strategy Compass</p>
+                    </div>
+                    <div class="sidebar-text mr-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <i class="fa-solid fa-ellipsis-vertical text-slate-400 hover:text-slate-600 text-sm"></i>
+                    </div>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- MAIN VIEW -->
+    <main class="flex-1 overflow-y-auto flex flex-col relative z-0">
+        <header id="main-header" class="h-24 glass-header flex items-center justify-end px-10 sticky top-0 z-30 pointer-events-none">
+            <div class="w-full max-w-sm relative group pointer-events-auto">
+                <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 group-focus-within:text-slate-600 transition-colors"></i>
+                </div>
+                <input type="text" 
+                       placeholder="Search strategy, tasks, or team..." 
+                       class="w-full pl-12 pr-6 py-3.5 rounded-full text-sm bg-white/40 border border-white/50 text-slate-700 placeholder-slate-400 focus:bg-white/70 focus:border-white focus:ring-0 focus:shadow-soft transition-all outline-none !shadow-inner backdrop-blur-md"
+                       style="background-color: rgba(255, 255, 255, 0.4) !important;">
+            </div>
+        </header>
+
+        <div id="app-view" class="p-10 max-w-[1600px] mx-auto w-full pb-24 lg:pb-10 transition-all duration-300">
+            <!-- Dynamic Content -->
+        </div>
+    </main>
+
+    <!-- FULL SCREEN FOCUS OVERLAY -->
+    <div id="focus-overlay" class="fixed inset-0 z-[200] flex flex-col items-center justify-center p-8">
+        <button onclick="pomo.exitFocus()" class="absolute top-10 left-10 text-white/40 hover:text-white flex items-center gap-3 text-xs font-bold transition-all tracking-widest uppercase">
+            <i class="fa-solid fa-arrow-left text-sm"></i> Return to Workspace
+        </button>
+
+        <div class="text-center max-w-4xl w-full">
+            <div class="w-24 h-24 bg-white/5 rounded-[2.5rem] mx-auto mb-16 flex items-center justify-center text-white border border-white/10 shadow-[0_0_50px_rgba(255,255,255,0.05)]">
+                <i class="fa-solid fa-compass text-4xl animate-pulse"></i>
+            </div>
+            
+            <h2 class="text-lg font-bold tracking-[0.5em] text-white/30 uppercase mb-8">Deep Strategy Execution</h2>
+            
+            <div id="focus-time-display" class="text-[14rem] font-light tracking-tighter leading-none text-white mb-12 select-none">
+                30:00
+            </div>
+            
+            <div class="flex items-center justify-center gap-12 mt-8">
+                <div class="text-center">
+                    <p class="text-[10px] font-bold text-white/20 uppercase tracking-[0.3em] mb-2">Phase</p>
+                    <p id="focus-meta-milestone" class="text-white/60 font-medium tracking-wide">Brand Realignment</p>
+                </div>
+                <div class="w-px h-10 bg-white/10"></div>
+                <div class="text-center">
+                    <p class="text-[10px] font-bold text-white/20 uppercase tracking-[0.3em] mb-2">Focus Item</p>
+                    <p id="focus-meta-task" class="text-white/60 font-medium tracking-wide">Executive Review Flow</p>
+                </div>
+            </div>
+        </div>
+        
+         <div class="absolute bottom-10 right-10">
+            <button onclick="pomo.exitFocus()" class="bg-white/10 text-white px-8 py-4 rounded-full text-xs font-bold hover:bg-white/20 transition backdrop-blur-md border border-white/10">
+                END SESSION
+            </button>
+         </div>
+    </div>
+
+    <!-- UPDATE/REPORT MODAL -->
+    <div id="update-modal" class="fixed inset-0 bg-slate-900/10 backdrop-blur-md z-[160] hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-lg shadow-2xl overflow-hidden modal-enter !bg-gradient-to-b !from-white/95 !to-slate-50/95">
+            <div class="p-8 border-b border-slate-100 flex justify-between items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800">Post Update</h3>
+                    <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest font-bold">Share progress & screenshots</p>
+                </div>
+                <button onclick="app.toggleUpdateModal()" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-slate-400 hover:text-slate-800 transition-all hover:shadow-md border border-slate-100">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-8 space-y-6">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Report Title</label>
+                    <input id="update-title" type="text" placeholder="e.g. Homepage Hero Concepts" class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200">
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Phase / Milestone</label>
+                    <select id="update-phase" class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200 appearance-none">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Description</label>
+                    <textarea id="update-desc" rows="3" placeholder="Describe the progress, blockers, or feedback needed..." class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200 resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Screenshots</label>
+                    <div class="relative group cursor-pointer">
+                        <input type="file" id="update-files" multiple class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="app.handleFileSelect(this)">
+                        <div class="border-2 border-dashed border-slate-200 rounded-2xl p-6 text-center group-hover:border-slate-400 group-hover:bg-slate-50 transition">
+                            <i class="fa-regular fa-images text-2xl text-slate-300 mb-2 group-hover:text-slate-500"></i>
+                            <p id="file-label" class="text-xs text-slate-500 font-medium group-hover:text-slate-600">Click to upload images</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 border-t border-slate-100 bg-slate-50/50 flex justify-end gap-3">
+                <button onclick="app.toggleUpdateModal()" class="px-6 py-3 rounded-full text-xs font-bold text-slate-500 hover:bg-white hover:text-slate-800 border border-transparent hover:border-slate-200 transition">Cancel</button>
+                <button onclick="app.submitUpdate()" class="px-8 py-3 btn-gradient-primary text-white rounded-full text-xs font-bold shadow-lg hover:shadow-xl transition flex items-center gap-2 hover:-translate-y-0.5"><i class="fa-solid fa-paper-plane"></i> Post Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT SPECS/SETTINGS MODAL (Combined for View & Edit) -->
+    <div id="specs-modal" class="fixed inset-0 bg-slate-900/10 backdrop-blur-md z-[165] hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-md shadow-2xl overflow-hidden modal-enter !bg-gradient-to-b !from-white/95 !to-slate-50/95">
+            <div class="p-8 border-b border-slate-100 flex justify-between items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800">Project Specs</h3>
+                    <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest font-bold">Key Information</p>
+                </div>
+                <button onclick="app.toggleSpecsModal()" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-slate-400 hover:text-slate-800 transition-all hover:shadow-md border border-slate-100">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-8 space-y-6">
+                <!-- Client Info -->
+                <div class="bg-white/50 p-5 rounded-3xl border border-slate-100">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Client Details</h4>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                            <i class="fa-regular fa-building"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Client Name</p>
+                            <p id="spec-client" class="text-sm font-bold text-slate-800">Apex Industries</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Contact Email</p>
+                            <p id="spec-email" class="text-sm font-bold text-slate-800">contact@apex.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Meta -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/50 p-5 rounded-3xl border border-slate-100">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">Budget</p>
+                        <p id="spec-budget" class="text-lg font-bold text-slate-800">$50,000</p>
+                    </div>
+                    <div class="bg-white/50 p-5 rounded-3xl border border-slate-100">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">Lead</p>
+                        <div class="flex items-center gap-2">
+                            <div class="w-5 h-5 rounded-full bg-slate-800 text-white flex items-center justify-center text-[9px] font-bold">G</div>
+                            <p id="spec-manager" class="text-sm font-bold text-slate-800">Gray</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/50 p-5 rounded-3xl border border-slate-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">Status</p>
+                        <span class="inline-block w-2 h-2 bg-emerald-500 rounded-full mr-1"></span>
+                        <span class="text-sm font-bold text-slate-800">Active Development</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK MODAL -->
+    <div id="task-modal" class="fixed inset-0 bg-slate-900/10 backdrop-blur-md z-[150] hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-xl shadow-2xl overflow-hidden modal-enter !bg-gradient-to-b !from-white/95 !to-slate-50/95">
+            <div class="p-8 border-b border-slate-100 flex justify-between items-center">
+                <div>
+                    <h3 id="task-modal-title" class="text-2xl font-bold text-slate-800">New Entry</h3>
+                    <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest font-bold">Organization & Delegation</p>
+                </div>
+                <button onclick="app.toggleTaskModal()" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-slate-400 hover:text-slate-800 transition-all hover:shadow-md border border-slate-100">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-10 space-y-8">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Task Definition</label>
+                    <input id="modal-task-title" type="text" placeholder="Describe the high-impact deliverable..." class="w-full px-6 py-4 text-sm focus:ring-1 focus:ring-slate-200">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Project Hub</label>
+                        <select id="modal-project" onchange="app.updateMilestoneDropdown()" class="w-full px-6 py-4 text-sm focus:ring-1 focus:ring-slate-200 appearance-none">
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Milestone / Phase</label>
+                        <select id="modal-milestone" class="w-full px-6 py-4 text-sm focus:ring-1 focus:ring-slate-200 appearance-none">
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Assign Perspective</label>
+                        <select id="modal-assignee" class="w-full px-6 py-4 text-sm focus:ring-1 focus:ring-slate-200 appearance-none">
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Target Date</label>
+                        <input type="date" id="modal-task-due" class="w-full px-6 py-4 text-sm focus:ring-1 focus:ring-slate-200 appearance-none">
+                    </div>
+                </div>
+            </div>
+            <div class="p-8 bg-slate-50/50 flex gap-4 border-t border-slate-100">
+                <button id="task-delete-btn" onclick="app.deleteTask()" class="hidden px-6 py-4 border border-rose-200 text-rose-500 rounded-2xl text-xs font-bold hover:bg-rose-50 transition-all uppercase tracking-widest shadow-sm">Delete</button>
+                <button onclick="app.toggleTaskModal()" class="flex-1 py-4 border border-slate-200 rounded-2xl text-xs font-bold text-slate-500 hover:bg-white hover:text-slate-800 transition-all uppercase tracking-widest shadow-sm">Discard</button>
+                <button id="task-save-btn" onclick="app.saveTask()" class="flex-1 py-4 btn-gradient-primary text-white rounded-2xl text-xs font-bold shadow-lg hover:shadow-xl transition-all uppercase tracking-widest hover:-translate-y-0.5">Execute Entry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOOL REQUEST MODAL -->
+    <div id="tool-request-modal" class="fixed inset-0 bg-slate-900/10 backdrop-blur-md z-[160] hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-lg shadow-2xl overflow-hidden modal-enter !bg-gradient-to-b !from-white/95 !to-slate-50/95">
+            <div class="p-8 border-b border-slate-100 flex justify-between items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800">Request Tool</h3>
+                    <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest font-bold">New Subscription Proposal</p>
+                </div>
+                <button onclick="app.toggleToolRequestModal()" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-slate-400 hover:text-slate-800 transition-all hover:shadow-md border border-slate-100">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-8 space-y-6">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Tool Name</label>
+                    <input id="req-tool-name" type="text" placeholder="e.g. Midjourney" class="w-full px-6 py-4 text-sm focus:ring-1 focus:ring-slate-200">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Link / Website</label>
+                        <input id="req-tool-link" type="text" placeholder="https://..." class="w-full px-6 py-4 text-sm focus:ring-1 focus:ring-slate-200">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Monthly Cost</label>
+                        <input id="req-tool-cost" type="text" placeholder="$0.00" class="w-full px-6 py-4 text-sm focus:ring-1 focus:ring-slate-200">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Purpose / Use Case</label>
+                    <textarea id="req-tool-purpose" rows="3" placeholder="Why do we need this tool? What value does it add?" class="w-full px-6 py-4 text-sm focus:ring-1 focus:ring-slate-200 resize-none"></textarea>
+                </div>
+            </div>
+            <div class="p-8 bg-slate-50/50 flex gap-4 border-t border-slate-100">
+                <button onclick="app.toggleToolRequestModal()" class="flex-1 py-4 border border-slate-200 rounded-2xl text-xs font-bold text-slate-500 hover:bg-white hover:text-slate-800 transition-all uppercase tracking-widest shadow-sm">Cancel</button>
+                <button onclick="app.submitToolRequest()" class="flex-1 py-4 btn-gradient-primary text-white rounded-2xl text-xs font-bold shadow-lg hover:shadow-xl transition-all uppercase tracking-widest hover:-translate-y-0.5">Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT SETTINGS MODAL (Create/Edit Project) -->
+    <div id="project-modal" class="fixed inset-0 bg-slate-900/10 backdrop-blur-md z-[170] hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-2xl shadow-floating overflow-hidden flex flex-col max-h-[90vh] !bg-gradient-to-b !from-white/95 !to-slate-50/95">
+            <div class="p-8 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800" id="project-modal-title">Initiate Project</h3>
+                    <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest font-bold">Strategic Engagement Details</p>
+                </div>
+                <button onclick="app.toggleProjectModal()" class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-800 hover:shadow-sm transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="p-8 overflow-y-auto custom-scrollbar space-y-8">
+                <input type="hidden" id="proj-id"> <!-- Hidden ID field for Editing -->
+
+                <!-- Details -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Project Name</label>
+                        <input id="proj-name" type="text" placeholder="e.g. Apex Rebrand" class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Client</label>
+                        <input id="proj-client" type="text" placeholder="e.g. Apex Industries" class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Client Email</label>
+                        <input id="proj-email" type="email" placeholder="contact@client.com" class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Budget</label>
+                        <input id="proj-budget" type="text" placeholder="$0.00" class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200">
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Project Description</label>
+                    <textarea id="proj-desc" rows="3" placeholder="Brief overview of project goals, scope, and key objectives..." class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200 resize-none"></textarea>
+                </div>
+
+                <!-- Timeline -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Start Date</label>
+                        <input id="proj-start" type="date" class="w-full px-4 py-3 text-sm text-slate-500 focus:ring-1 focus:ring-slate-200">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Target Launch</label>
+                        <input id="proj-end" type="date" class="w-full px-4 py-3 text-sm text-slate-500 focus:ring-1 focus:ring-slate-200">
+                    </div>
+                </div>
+
+                <!-- Team -->
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Assign Squad</label>
+                    <div class="flex flex-wrap gap-2" id="proj-team-select">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Milestones -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">Roadmap Milestones</label>
+                        <button onclick="app.addMilestoneInput()" class="text-[10px] font-bold text-compass-brand hover:text-slate-800 flex items-center gap-1 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100"><i class="fa-solid fa-plus"></i> Add Phase</button>
+                    </div>
+                    <div id="proj-milestones-container" class="space-y-3">
+                        <!-- Milestones injected here -->
+                    </div>
+                </div>
+
+                <!-- Resources (NEW) -->
+                <div class="pt-4 border-t border-slate-100 mt-4">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Resources & Links</h4>
+                    
+                    <div id="proj-resources-list" class="space-y-2 mb-4">
+                        <!-- Existing resources list -->
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-3">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Add New Resource</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <input type="text" id="new-res-name" placeholder="Name (e.g. Drive Folder)" class="w-full px-3 py-2 text-xs bg-white rounded-xl border border-slate-200 focus:ring-1 focus:ring-slate-200">
+                            <input type="text" id="new-res-url" placeholder="URL / Link" class="w-full px-3 py-2 text-xs bg-white rounded-xl border border-slate-200 focus:ring-1 focus:ring-slate-200">
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="app.addResourceLink()" class="flex-1 bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-bold py-2 rounded-xl transition">
+                                <i class="fa-solid fa-link mr-1"></i> Add Link
+                            </button>
+                            <div class="relative flex-1">
+                                <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="app.handleResourceFile(this)">
+                                <button class="w-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-bold py-2 rounded-xl transition">
+                                    <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload File
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-slate-100 bg-slate-50/50 flex justify-end gap-3">
+                <button onclick="app.toggleProjectModal()" class="px-6 py-3 rounded-full text-xs font-bold text-slate-500 hover:bg-white hover:text-slate-800 border border-transparent hover:border-slate-200 transition">Cancel</button>
+                <button onclick="app.saveProject()" class="px-8 py-3 btn-gradient-primary text-white rounded-full text-xs font-bold shadow-lg hover:shadow-xl transition flex items-center gap-2 hover:-translate-y-0.5" id="project-save-btn"><i class="fa-solid fa-rocket"></i> Save Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="fixed inset-0 bg-slate-900/20 backdrop-blur-md z-[180] hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-5xl h-[650px] shadow-2xl overflow-hidden modal-enter !bg-gradient-to-br !from-white/95 !to-slate-50/95 flex rounded-[2.5rem]">
+            <!-- Settings Sidebar -->
+            <div class="w-64 border-r border-slate-100 p-8 bg-slate-50/50 flex flex-col">
+                <h3 class="text-xl font-bold text-slate-800 mb-8 px-2 tracking-tight">Settings</h3>
+                <nav class="space-y-2">
+                    <button onclick="app.switchSettingsTab('profile')" id="set-tab-profile" class="w-full text-left px-5 py-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-sm transition flex items-center gap-3 bg-white shadow-sm border border-slate-100">
+                        <i class="fa-regular fa-user text-sm w-5 text-center"></i> Profile
+                    </button>
+                    <button onclick="app.switchSettingsTab('integrations')" id="set-tab-integrations" class="w-full text-left px-5 py-3 rounded-2xl text-xs font-bold text-slate-500 hover:bg-white hover:text-slate-900 hover:shadow-sm transition flex items-center gap-3">
+                        <i class="fa-solid fa-plug text-sm w-5 text-center"></i> Integrations
+                    </button>
+                    <button onclick="app.switchSettingsTab('notifications')" id="set-tab-notifications" class="w-full text-left px-5 py-3 rounded-2xl text-xs font-bold text-slate-500 hover:bg-white hover:text-slate-900 hover:shadow-sm transition flex items-center gap-3">
+                        <i class="fa-regular fa-bell text-sm w-5 text-center"></i> Notifications
+                    </button>
+                    <button onclick="app.switchSettingsTab('billing')" id="set-tab-billing" class="w-full text-left px-5 py-3 rounded-2xl text-xs font-bold text-slate-500 hover:bg-white hover:text-slate-900 hover:shadow-sm transition flex items-center gap-3">
+                        <i class="fa-regular fa-credit-card text-sm w-5 text-center"></i> Billing
+                    </button>
+                </nav>
+                
+                <div class="mt-auto pt-6 border-t border-slate-200/50">
+                    <button onclick="app.logout()" class="w-full text-left px-5 py-3 rounded-2xl text-xs font-bold text-rose-500 hover:bg-rose-50 transition flex items-center gap-3">
+                        <i class="fa-solid fa-arrow-right-from-bracket text-sm w-5 text-center"></i> Sign Out
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Settings Content -->
+            <div class="flex-1 p-12 overflow-y-auto custom-scrollbar relative bg-white/30">
+                <button onclick="app.toggleSettingsModal()" class="absolute top-8 right-8 w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-200/50 text-slate-400 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                
+                <div id="settings-content">
+                    <!-- Dynamic content loaded via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Data Store (Identical structure to previous)
+        const db = {
+            currentUser: 'admin', 
+            team: [
+                { id: 'u1', name: 'Ace', role: 'Strategy Lead', avatar: 'AC', color: 'bg-indigo-100 text-indigo-700 border-indigo-200' },
+                { id: 'u2', name: 'Elena', role: 'Brand Designer', avatar: 'EL', color: 'bg-purple-100 text-purple-700 border-purple-200' },
+                { id: 'u3', name: 'Erica', role: 'Digital Lead', avatar: 'ER', color: 'bg-amber-100 text-amber-700 border-amber-200' },
+                { id: 'u4', name: 'Vale', role: 'Ops Manager', avatar: 'VA', color: 'bg-rose-100 text-rose-700 border-rose-200' }
+            ],
+            projects: [
+                { 
+                    id: 'p1', 
+                    name: 'DDD', 
+                    client: 'DDD Corp', 
+                    clientEmail: 'partnerships@ddd-corp.com', 
+                    budget: '$125,000', 
+                    manager: 'Gray', 
+                    description: 'Comprehensive rebranding initiative focusing on modernizing the corporate identity and digital presence across all channels.',
+                    start: '2023-11-01', 
+                    end: '2024-02-01',
+                    team: ['u1', 'u2', 'admin'],
+                    files: [
+                        { name: 'Brand_Brief_v2.pdf', type: 'pdf' },
+                        { name: 'Competitor_Audit.pptx', type: 'ppt' }
+                    ],
+                    updates: [
+                        {
+                            id: 'up1',
+                            userId: 'u2',
+                            title: 'Logo Exploration Round 1',
+                            description: 'Explored three main directions: minimalist geometric, abstract organic, and typographic driven. The team leans towards the geometric approach.',
+                            phase: 'Visual Identity System',
+                            timestamp: '2 hours ago',
+                            images: ['https://images.unsplash.com/photo-1626785774573-4b7993143d2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80']
+                        },
+                        {
+                            id: 'up2',
+                            userId: 'u1',
+                            title: 'Competitor Analysis Complete',
+                            description: 'Finished the deep dive into the top 5 competitors. Key takeaway: almost everyone is using blue. We have an opportunity to own a warmer palette.',
+                            phase: 'Brand Architecture',
+                            timestamp: '1 day ago',
+                            images: []
+                        }
+                    ],
+                    links: [
+                        { name: 'Figma Workspace', url: '#', icon: 'fa-figma' },
+                        { name: 'Google Drive', url: '#', icon: 'fa-google-drive' }
+                    ],
+                    deliverables: [
+                        { name: 'Brand Guidelines PDF', status: 'pending' },
+                        { name: 'Logo Suite (SVG/PNG)', status: 'done' },
+                        { name: 'Website Mockups', status: 'pending' }
+                    ],
+                    milestones: [
+                        { id: 'm1-1', name: 'Brand Architecture', date: '2023-11-15' },
+                        { id: 'm1-2', name: 'Visual Identity System', date: '2023-12-10' },
+                        { id: 'm1-3', name: 'Web Implementation', date: '2024-01-20' }
+                    ]
+                },
+                { 
+                    id: 'p2', 
+                    name: 'Simone Law Firm', 
+                    client: 'Simone Legal', 
+                    clientEmail: 'contact@simonelegal.com', 
+                    budget: '$45,000', 
+                    manager: 'Ace', 
+                    description: 'Visual refresh.', start: '2023-10-15', end: '2023-12-20', team: ['u2', 'u1', 'admin'], files: [], links: [], deliverables: [], milestones: [{id:'m2-1', name:'Logo', date:'2023-11-05'}], updates: [] 
+                },
+                { 
+                    id: 'p3', 
+                    name: 'Brezzo', 
+                    client: 'Brezzo Coffee', 
+                    clientEmail: 'hello@brezzocoffee.co', 
+                    budget: '$80,000', 
+                    manager: 'Erica', 
+                    description: 'Packaging design.', start: '2023-11-20', end: '2024-01-30', team: ['u2', 'u3', 'u4'], files: [], links: [], deliverables: [], milestones: [{id:'m3-1', name:'Packaging', date:'2023-12-15'}], updates: [] 
+                }
+            ],
+            tasks: [
+                { id: 't1', title: 'Finalize Identity Suite', projectId: 'p1', milestoneId: 'm1-2', status: 'todo', assigneeId: 'u2', priority: 'high', due: '2023-11-25' },
+                { id: 't2', title: 'Audit Competitor Strategy', projectId: 'p1', milestoneId: 'm1-1', status: 'inprogress', assigneeId: 'u1', priority: 'med', due: '2023-11-27' },
+                { id: 't3', title: 'Digital Brand Guidelines', projectId: 'p2', milestoneId: 'm2-1', status: 'todo', assigneeId: 'u3', priority: 'high', due: '2023-11-29' },
+                { id: 't4', title: 'Ops Optimization Flow', projectId: 'p1', milestoneId: 'm1-3', status: 'todo', assigneeId: 'u4', priority: 'low', due: '2023-11-30' },
+                { id: 't5', title: 'Executive Review: Q4 Roadmap', projectId: 'p1', milestoneId: 'm1-3', status: 'inprogress', assigneeId: 'admin', priority: 'high', due: '2023-11-24' }
+            ],
+            events: [
+                { id: 'e1', title: 'Board Presentation', date: '2023-11-27', ownerId: 'admin' },
+                { id: 'e2', title: 'Design Sync', date: '2023-11-28', ownerId: 'u2' },
+                { id: 'e3', title: 'Client Lunch', date: '2023-11-24', ownerId: 'admin' }
+            ],
+            posts: [
+                { id: 'po1', userId: 'u3', content: 'Just tested the new generative fill for the cafe campaign. It\'s mind-blowing! 🎨✨', time: '2 hours ago', type: 'text' },
+                { id: 'po2', userId: 'u4', content: 'Office vibes today. Donut Friday was a success! 🍩', time: '4 hours ago', type: 'image', img: 'https://images.unsplash.com/photo-1516054575922-f0b8eeadec1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' }
+            ],
+            news: [
+                { 
+                    id: 'n1', 
+                    title: 'The Future of Generative Branding: Beyond Logos', 
+                    source: 'TechDaily', 
+                    time: '1h ago', 
+                    category: 'AI Tools',
+                    summary: 'How adaptive AI systems are creating dynamic brand identities that evolve in real-time based on user interaction.',
+                    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                },
+                { 
+                    id: 'n2', 
+                    title: 'New AI Personas: Simulating Consumer Behavior', 
+                    source: 'AI Weekly', 
+                    time: '3h ago', 
+                    category: 'Research',
+                    summary: 'Researchers have developed synthetic personas that can predict market trends with 85% accuracy before product launch.',
+                    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                },
+                { 
+                    id: 'n3', 
+                    title: 'Adobe Firefly Update: Vector Generation', 
+                    source: 'Creative Bloq', 
+                    time: '5h ago', 
+                    category: 'Design',
+                    summary: 'The latest update allows direct text-to-vector generation, streamlining the workflow for illustrators and icon designers.',
+                    image: ''
+                },
+                { 
+                    id: 'n4', 
+                    title: 'Ethical AI: Navigating Copyright in 2024', 
+                    source: 'LegalTech', 
+                    time: '1d ago', 
+                    category: 'Legal',
+                    summary: 'A deep dive into the evolving landscape of intellectual property rights as AI-generated content floods the market.',
+                    image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                }
+            ],
+            tools: [
+                { id: 'tool1', name: 'Higgsfield', url: 'https://higgsfield.ai/', description: 'Generative video platform for creative storytelling.', icon: 'fa-video', color: 'bg-purple-100 text-purple-600 border-purple-200' },
+                { id: 'tool2', name: 'ChatGPT', url: 'https://chat.openai.com/', description: 'Advanced conversational AI for strategy & copy.', icon: 'fa-message', color: 'bg-emerald-100 text-emerald-600 border-emerald-200' },
+                { id: 'tool3', name: 'Claude', url: 'https://claude.ai/', description: 'High-context AI assistant for analysis.', icon: 'fa-brain', color: 'bg-amber-100 text-amber-600 border-amber-200' },
+                { id: 'tool4', name: 'Gamma', url: 'https://gamma.app/', description: 'AI-powered presentation & slide builder.', icon: 'fa-layer-group', color: 'bg-pink-100 text-pink-600 border-pink-200' },
+                { id: 'tool5', name: 'ElevenLabs', url: 'https://elevenlabs.io/', description: 'Realistic voice synthesis & audio generation.', icon: 'fa-wave-square', color: 'bg-blue-100 text-blue-600 border-blue-200' },
+                { id: 'tool6', name: 'HeyGen', url: 'https://www.heygen.com/', description: 'AI avatar video creation for comms.', icon: 'fa-user-tie', color: 'bg-indigo-100 text-indigo-600 border-indigo-200' }
+            ]
+        };
+
+        const pomo = {
+            time: 30 * 60,
+            interval: null,
+            running: false,
+            populateTasks() {
+                const select = document.getElementById('pomo-task-select');
+                if (!select) return;
+                
+                // Filter active tasks assigned to current user
+                const userTasks = db.tasks.filter(t => t.status !== 'done' && t.assigneeId === db.currentUser);
+                
+                select.innerHTML = '<option value="">-- General Strategic Focus --</option>' + 
+                    userTasks.map(t => `<option value="${t.id}">${t.title}</option>`).join('') +
+                    '<option value="custom">-- Enter Custom Task --</option>';
+            },
+            checkCustomTask(val) {
+                const inputContainer = document.getElementById('pomo-custom-task-input-container');
+                if (val === 'custom') {
+                    inputContainer.classList.remove('hidden');
+                    setTimeout(() => document.getElementById('pomo-custom-task-val').focus(), 100);
+                } else {
+                    inputContainer.classList.add('hidden');
+                }
+            },
+            setPreset(val) {
+                const input = document.getElementById('custom-time-input');
+                if (val === 'custom') input.classList.remove('hidden'); else { input.classList.add('hidden'); this.time = parseInt(val) * 60; this.updateDisplay(); }
+            },
+            toggle() { if (this.running) { this.stop(); this.exitFocus(); } else { this.start(); this.enterFocus(); } },
+            start() {
+                this.running = true;
+                const btn = document.getElementById('pomo-control');
+                btn.innerText = 'PAUSE FOCUS';
+                btn.classList.remove('btn-gradient-primary');
+                btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-500');
+                this.interval = setInterval(() => {
+                    this.time--;
+                    this.updateDisplay();
+                    if (this.time <= 0) { this.stop(); }
+                }, 1000);
+            },
+            stop() {
+                this.running = false;
+                clearInterval(this.interval);
+                const btn = document.getElementById('pomo-control');
+                btn.innerText = 'RESUME FOCUS';
+                btn.classList.add('btn-gradient-primary');
+                btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-500');
+            },
+            reset() { this.stop(); this.time = 30 * 60; this.updateDisplay(); document.getElementById('pomo-control').innerText = 'START FOCUS'; },
+            updateDisplay() {
+                const mins = Math.floor(this.time / 60);
+                const secs = this.time % 60;
+                const formatted = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                document.getElementById('pomo-time').innerText = formatted;
+                document.getElementById('focus-time-display').innerText = formatted;
+            },
+            enterFocus() {
+                document.getElementById('focus-overlay').classList.add('focus-active');
+            },
+            exitFocus() { document.getElementById('focus-overlay').classList.remove('focus-active'); if (this.running) this.stop(); }
+        };
+
+        const calendar = {
+            currentMonth: 10, currentYear: 2023, visibleCalendars: ['admin'],
+            activeDate: null, activeEventId: null,
+            toggleVisibility(id) { 
+                if (this.visibleCalendars.includes(id)) {
+                    this.visibleCalendars = this.visibleCalendars.filter(c => c !== id); 
+                } else {
+                    this.visibleCalendars.push(id);
+                }
+                app.renderCalendarGrid(); 
+            },
+            openDate(day) {
+                // Simplified for demo
+                alert(`Open calendar creation for Nov ${day}`);
+            },
+            openEvent(e, id, type) {
+                e.stopPropagation();
+                // Simplified for demo
+                alert(`Open event details: ${id}`);
+            },
+            closeModal() { document.getElementById('cal-modal').classList.add('hidden'); }
+        };
+
+        const app = {
+            currentView: 'login', // Default to login
+            selectedProject: null,
+            activeProjectTab: 'overview',
+            activeSettingsTab: 'profile', // Default tab
+            tempResources: [], // To store resources while editing project
+            visibleTaskAssignees: ['admin'], // Filter state
+            editingTaskId: null, // Track editing task
+
+            toggleSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); },
+            
+            // --- USER MENU LOGIC ---
+            toggleUserMenu(e) {
+                if(e) e.stopPropagation();
+                const menu = document.getElementById('user-menu-popup');
+                menu.classList.toggle('hidden');
+                menu.classList.toggle('flex');
+            },
+
+            openSettings(tab) {
+                document.getElementById('user-menu-popup').classList.add('hidden');
+                document.getElementById('user-menu-popup').classList.remove('flex');
+                
+                const modal = document.getElementById('settings-modal');
+                modal.classList.remove('hidden');
+                
+                this.switchSettingsTab(tab);
+            },
+
+            logout() {
+                if(confirm('Are you sure you want to log out?')) {
+                    // Close Settings Modal if open
+                    document.getElementById('settings-modal').classList.add('hidden');
+                    
+                    // Close User Menu if open
+                    const menu = document.getElementById('user-menu-popup');
+                    if (menu) {
+                        menu.classList.add('hidden');
+                        menu.classList.remove('flex');
+                    }
+
+                    // Reset to login view
+                    this.navigate('login');
+                }
+            },
+
+            allowDrop(ev) { ev.preventDefault(); ev.currentTarget.classList.add('drag-over'); },
+            drag(ev, id) { ev.dataTransfer.setData("text", id); ev.target.classList.add('dragging'); },
+            drop(ev, status) {
+                ev.preventDefault(); ev.currentTarget.classList.remove('drag-over');
+                var data = ev.dataTransfer.getData("text");
+                const taskIndex = db.tasks.findIndex(t => t.id == data);
+                if (taskIndex > -1) { db.tasks[taskIndex].status = status; this.renderTasks(document.getElementById('app-view')); pomo.populateTasks(); }
+            },
+
+            navigate(view) {
+                this.currentView = view;
+                this.selectedProject = null;
+                
+                // Handle UI visibility for Login vs App
+                const sidebar = document.getElementById('sidebar-container');
+                const header = document.getElementById('main-header');
+                const appView = document.getElementById('app-view');
+
+                if (view === 'login') {
+                    // Force hide sidebar and header using inline styles to override Tailwind responsive classes
+                    if(sidebar) sidebar.style.display = 'none';
+                    if(header) header.style.display = 'none';
+                    
+                    // Modify app-view specific styles for login
+                    appView.classList.remove('p-10', 'max-w-[1600px]', 'mx-auto', 'pb-24', 'lg:pb-10');
+                    appView.classList.add('h-full', 'flex', 'items-center', 'justify-center', 'p-0');
+                    
+                    this.renderLogin(appView);
+                    return;
+                } else {
+                    // Restore visibility by removing inline style
+                    if(sidebar) sidebar.style.removeProperty('display');
+                    if(header) header.style.removeProperty('display');
+                    
+                    // Reset app-view styles
+                    appView.classList.add('p-10', 'max-w-[1600px]', 'mx-auto', 'pb-24', 'lg:pb-10');
+                    appView.classList.remove('h-full', 'flex', 'items-center', 'justify-center', 'p-0');
+                }
+
+                document.querySelectorAll('.nav-item').forEach(el => { el.classList.remove('active', 'btn-gradient-light', 'shadow-soft'); el.classList.add('text-slate-500'); });
+                const activeBtn = document.getElementById(`nav-${view}`);
+                if (activeBtn) { activeBtn.classList.add('active'); activeBtn.classList.remove('text-slate-500'); }
+                
+                const stage = document.getElementById('app-view');
+                stage.innerHTML = `<div class="animate-pulse flex flex-col gap-6 mt-10 w-full"><div class="h-12 bg-white/40 rounded-2xl w-1/3"></div><div class="h-96 bg-white/30 rounded-[2rem]"></div></div>`;
+                
+                setTimeout(() => {
+                    if (view === 'home') this.renderHome(stage);
+                    else if (view === 'dashboard') this.renderDashboard(stage);
+                    else if (view === 'command') this.renderCommandCenter(stage);
+                    else if (view === 'tasks') this.renderTasks(stage);
+                    else if (view === 'calendar') this.renderCalendar(stage);
+                    else if (view === 'tools') this.renderTools(stage);
+                }, 150);
+            },
+
+            login() {
+                const btn = document.getElementById('login-btn');
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Simulate simple loading
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Authenticating...';
+                
+                setTimeout(() => {
+                    this.navigate('home');
+                }, 1000);
+            },
+
+            togglePasswordVisibility(id) {
+                const input = document.getElementById(id);
+                const icon = input.previousElementSibling;
+                if (input.type === "password") {
+                    input.type = "text";
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = "password";
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            },
+
+            initLoginParticles() {
+                const canvas = document.getElementById('login-particles');
+                const container = document.getElementById('login-visual-panel');
+                if (!canvas || !container) return;
+                
+                const ctx = canvas.getContext('2d');
+                let width, height;
+                let particles = [];
+                
+                // Mouse state
+                let mouse = { x: null, y: null, radius: 150 };
+
+                // Configuration
+                const particleCount = 80; // Increased count for better density
+                const connectionDistance = 120;
+                
+                // Handle Mouse Events
+                container.addEventListener('mousemove', (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    mouse.x = e.clientX - rect.left;
+                    mouse.y = e.clientY - rect.top;
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    mouse.x = null;
+                    mouse.y = null;
+                });
+
+                const resize = () => {
+                    if (canvas.parentElement) {
+                        width = canvas.parentElement.offsetWidth;
+                        height = canvas.parentElement.offsetHeight;
+                        canvas.width = width;
+                        canvas.height = height;
+                    }
+                };
+                
+                class Particle {
+                    constructor() {
+                        this.x = Math.random() * width;
+                        this.y = Math.random() * height;
+                        this.vx = (Math.random() - 0.5) * 0.5; 
+                        this.vy = (Math.random() - 0.5) * 0.5;
+                        this.size = Math.random() * 2 + 1; // Slightly larger
+                        this.baseX = this.x;
+                        this.baseY = this.y;
+                        this.density = (Math.random() * 30) + 1;
+                        this.alpha = Math.random() * 0.5 + 0.2; // Brighter
+                    }
+                    
+                    update() {
+                        this.x += this.vx;
+                        this.y += this.vy;
+                        
+                        // Bounce off edges
+                        if (this.x < 0 || this.x > width) this.vx *= -1;
+                        if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                        // Mouse Interaction (Repulsion)
+                        if (mouse.x != null) {
+                            let dx = mouse.x - this.x;
+                            let dy = mouse.y - this.y;
+                            let distance = Math.sqrt(dx * dx + dy * dy);
+                            
+                            if (distance < mouse.radius) {
+                                const forceDirectionX = dx / distance;
+                                const forceDirectionY = dy / distance;
+                                const force = (mouse.radius - distance) / mouse.radius;
+                                const directionX = forceDirectionX * force * this.density;
+                                const directionY = forceDirectionY * force * this.density;
+                                
+                                this.x -= directionX;
+                                this.y -= directionY;
+                            }
+                        }
+                    }
+                    
+                    draw() {
+                        ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                
+                const init = () => {
+                    resize();
+                    particles = [];
+                    for (let i = 0; i < particleCount; i++) {
+                        particles.push(new Particle());
+                    }
+                };
+                
+                const animate = () => {
+                    if (!document.getElementById('login-particles')) return; // Stop loop if view changed
+                    
+                    ctx.clearRect(0, 0, width, height);
+                    
+                    particles.forEach(p => {
+                        p.update();
+                        p.draw();
+                    });
+                    
+                    // Draw connections
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)'; // More visible lines
+                    ctx.lineWidth = 0.5;
+                    
+                    for (let i = 0; i < particles.length; i++) {
+                        for (let j = i + 1; j < particles.length; j++) {
+                            const dx = particles[i].x - particles[j].x;
+                            const dy = particles[i].y - particles[j].y;
+                            const distance = Math.sqrt(dx * dx + dy * dy);
+                            
+                            if (distance < connectionDistance) {
+                                ctx.beginPath();
+                                ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 * (1 - distance / connectionDistance)})`;
+                                ctx.moveTo(particles[i].x, particles[i].y);
+                                ctx.lineTo(particles[j].x, particles[j].y);
+                                ctx.stroke();
+                            }
+                        }
+                        
+                        // Connect to mouse
+                        if (mouse.x != null) {
+                            let dx = mouse.x - particles[i].x;
+                            let dy = mouse.y - particles[i].y;
+                            let distance = Math.sqrt(dx*dx + dy*dy);
+                            
+                            if (distance < connectionDistance) {
+                                ctx.beginPath();
+                                ctx.strokeStyle = `rgba(255, 255, 255, ${0.25 * (1 - distance/connectionDistance)})`;
+                                ctx.moveTo(mouse.x, mouse.y);
+                                ctx.lineTo(particles[i].x, particles[i].y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    
+                    requestAnimationFrame(animate);
+                };
+                
+                window.addEventListener('resize', resize);
+                init();
+                animate();
+            },
+
+            renderLogin(stage) {
+                stage.innerHTML = `
+                    <div class="w-full h-full min-h-screen bg-slate-50 flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-500">
+                        <div class="w-full max-w-[1400px] h-full min-h-[700px] bg-white rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-slate-100">
+                            
+                            <!-- Left Column: Immersive Visual (Equal Width) -->
+                            <div id="login-visual-panel" class="w-full md:w-1/2 relative bg-compass-brand p-12 flex flex-col justify-between overflow-hidden">
+                                <!-- Particle Canvas -->
+                                <canvas id="login-particles" class="absolute inset-0 z-0 pointer-events-none opacity-100"></canvas>
+
+                                <!-- Abstract Background (Static blobs behind particles) -->
+                                <div class="absolute inset-0 opacity-30 z-0 pointer-events-none">
+                                    <div class="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] rounded-full bg-[#1e293b] blur-[120px] animate-pulse" style="animation-duration: 8s;"></div>
+                                    <div class="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] rounded-full bg-[#334155] blur-[120px] animate-pulse" style="animation-duration: 12s;"></div>
+                                </div>
+                                
+                                <!-- Content -->
+                                <div class="relative z-10 pointer-events-none">
+                                    <!-- Branding -->
+                                    <div class="flex items-center gap-4 mb-6">
+                                        <div class="w-12 h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center border border-white/20 shadow-glow">
+                                            <i class="fa-solid fa-compass text-2xl text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h1 class="text-2xl font-extrabold text-white tracking-tight leading-none">CUADRO</h1>
+                                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.3em]">Compass</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom Text -->
+                                <div class="relative z-10 mt-auto pointer-events-none">
+                                    <div class="max-w-md">
+                                        <p class="text-2xl font-light text-slate-200 leading-relaxed mb-6">“When everything has its place, progress follows.”</p>
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-px w-12 bg-white/30"></div>
+                                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Workspace v0.09</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Login Form (Equal Width) -->
+                            <div class="w-full md:w-1/2 p-12 md:p-20 flex flex-col justify-center bg-white relative">
+                                <div class="max-w-md mx-auto w-full">
+                                    <h2 class="text-4xl font-bold text-slate-900 mb-3 tracking-tight">Welcome back</h2>
+                                    <p class="text-slate-500 mb-10 text-sm">Enter your details to access your workspace.</p>
+
+                                    <div class="space-y-6">
+                                        <!-- Email Field -->
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">Email Address</label>
+                                            <input type="email" id="login-email" placeholder="name@company.com" class="w-full px-5 py-4 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-slate-400/20 focus:border-compass-brand transition-all outline-none placeholder-slate-400 text-slate-800">
+                                        </div>
+                                        
+                                        <!-- Password Field -->
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">Password</label>
+                                            <div class="relative">
+                                                <input type="password" id="login-password" placeholder="••••••••" class="w-full px-5 py-4 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-slate-400/20 focus:border-compass-brand transition-all outline-none placeholder-slate-400 text-slate-800 pr-12">
+                                                <i class="fa-regular fa-eye absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 cursor-pointer hover:text-slate-600 transition" onclick="app.togglePasswordVisibility('login-password')"></i>
+                                            </div>
+                                        </div>
+
+                                        <!-- Options Row -->
+                                        <div class="flex items-center justify-between pt-1">
+                                            <label class="flex items-center gap-3 cursor-pointer group select-none">
+                                                <div class="relative flex items-center">
+                                                    <input type="checkbox" class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border border-slate-300 bg-white checked:border-compass-brand checked:bg-compass-brand focus:outline-none focus:ring-2 focus:ring-slate-400/20 transition-all" />
+                                                    <i class="fa-solid fa-check absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-xs text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none"></i>
+                                                </div>
+                                                <span class="text-sm font-medium text-slate-500 group-hover:text-slate-700 transition">Keep me logged in</span>
+                                            </label>
+                                            <a href="#" class="text-sm font-bold text-compass-brand hover:text-slate-700 transition hover:underline">Forgot password?</a>
+                                        </div>
+
+                                        <!-- CTA Button -->
+                                        <button onclick="app.login()" id="login-btn" class="w-full btn-gradient-primary py-4 rounded-xl text-sm font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all tracking-wide flex items-center justify-center gap-2 group mt-4">
+                                            <span>Sign In</span>
+                                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform text-xs opacity-70"></i>
+                                        </button>
+
+                                        <!-- Divider -->
+                                        <div class="relative flex py-6 items-center">
+                                            <div class="flex-grow border-t border-slate-200"></div>
+                                            <span class="flex-shrink-0 mx-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Or continue with</span>
+                                            <div class="flex-grow border-t border-slate-200"></div>
+                                        </div>
+
+                                        <!-- Social Buttons -->
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <button class="flex items-center justify-center gap-3 py-3.5 border border-slate-200 rounded-xl hover:bg-slate-50 hover:border-slate-300 transition-all group">
+                                                <i class="fa-brands fa-google text-slate-600 text-lg group-hover:text-slate-800"></i>
+                                                <span class="text-sm font-bold text-slate-600 group-hover:text-slate-800">Google</span>
+                                            </button>
+                                            <button class="flex items-center justify-center gap-3 py-3.5 border border-slate-200 rounded-xl hover:bg-slate-50 hover:border-slate-300 transition-all group">
+                                                <i class="fa-brands fa-apple text-slate-600 text-lg group-hover:text-slate-800"></i>
+                                                <span class="text-sm font-bold text-slate-600 group-hover:text-slate-800">Apple</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-12 text-center">
+                                        <p class="text-xs text-slate-400">By logging in, you agree to our <a href="#" class="font-bold text-slate-500 hover:text-slate-800 underline">Terms</a> and <a href="#" class="font-bold text-slate-500 hover:text-slate-800 underline">Privacy Policy</a>.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Initialize particles after rendering DOM
+                setTimeout(() => this.initLoginParticles(), 0);
+            },
+
+            renderHome(stage) {
+                stage.innerHTML = `
+                    <div class="mb-12"><h2 class="text-4xl font-bold tracking-tight text-slate-800">Welcome home, Gray.</h2><p class="text-slate-500 mt-2 text-lg font-light">Your daily briefing on AI, Creativity, and Tech.</p></div>
+                    <div class="flex flex-col lg:flex-row gap-8">
+                        <!-- Main Feed: News -->
+                        <div class="flex-1 space-y-8">
+                            <h3 class="font-bold text-xl text-slate-800 flex items-center gap-2"><i class="fa-regular fa-newspaper"></i> Industry Feed</h3>
+                            ${db.news.map(item => `
+                                <div class="glass-panel p-8 hover:border-white/60 transition-all group cursor-pointer">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="flex items-center gap-3">
+                                            <span class="text-[10px] font-bold text-white bg-slate-800 px-2 py-1 rounded-md uppercase tracking-widest">${item.source}</span>
+                                            <span class="text-[10px] font-medium text-slate-400">• ${item.time}</span>
+                                        </div>
+                                        <button class="text-slate-300 hover:text-slate-600 transition"><i class="fa-regular fa-bookmark"></i></button>
+                                    </div>
+                                    <h4 class="text-xl font-bold text-slate-800 mb-3 group-hover:text-compass-brand transition leading-tight">${item.title}</h4>
+                                    <p class="text-slate-600 leading-relaxed mb-6">${item.summary || 'No summary available.'}</p>
+                                    ${item.image ? `<div class="w-full h-64 rounded-2xl bg-slate-100 overflow-hidden mb-6"><img src="${item.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"></div>` : ''}
+                                    <div class="flex items-center gap-4">
+                                        <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full uppercase tracking-wider">#${item.category}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Sidebar: Recent Posts/Team Updates -->
+                        <div class="w-full lg:w-96 shrink-0 space-y-8">
+                            <div class="glass-panel p-6 sticky top-28">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h3 class="font-bold text-lg text-slate-800">Team Updates</h3>
+                                    <button class="text-xs font-bold text-compass-brand hover:text-slate-800">View All</button>
+                                </div>
+                                
+                                <div class="flex gap-3 mb-6">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-white to-slate-100 text-slate-700 flex items-center justify-center font-bold shadow-soft border border-white shrink-0">GR</div>
+                                    <div class="flex-1">
+                                        <input type="text" placeholder="Share an update..." class="w-full bg-white/50 border-transparent text-xs py-3 px-4 rounded-xl focus:bg-white focus:ring-1 focus:ring-slate-200 transition">
+                                    </div>
+                                </div>
+
+                                <div class="space-y-6">
+                                    ${db.posts.map(post => {
+                                        const user = db.team.find(u => u.id === post.userId);
+                                        return `
+                                            <div class="border-b border-slate-100 last:border-0 pb-6 last:pb-0">
+                                                <div class="flex items-center gap-3 mb-3">
+                                                    <div class="w-8 h-8 rounded-full ${user.color.split(' ')[0]} flex items-center justify-center text-[9px] font-bold border border-white/50 text-slate-600">${user.avatar}</div>
+                                                    <div>
+                                                        <p class="font-bold text-xs text-slate-900">${user.name}</p>
+                                                        <p class="text-[9px] text-slate-400">${post.time}</p>
+                                                    </div>
+                                                </div>
+                                                <p class="text-xs text-slate-600 leading-relaxed mb-3">${post.content}</p>
+                                                ${post.type === 'image' ? `<div class="rounded-xl overflow-hidden h-32 w-full bg-slate-100 border border-white/50 mb-3"><img src="${post.img}" class="w-full h-full object-cover"></div>` : ''}
+                                                <div class="flex gap-4 text-slate-400">
+                                                    <button class="text-[10px] font-bold hover:text-rose-500 flex items-center gap-1"><i class="fa-regular fa-heart"></i> Like</button>
+                                                    <button class="text-[10px] font-bold hover:text-compass-brand flex items-center gap-1"><i class="fa-regular fa-comment"></i> Reply</button>
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // --- COMMAND CENTER VIEW (EXECUTIVE) ---
+            renderCommandCenter(stage) {
+                stage.innerHTML = `
+                    <div class="flex flex-col h-full">
+                        <div class="flex flex-col md:flex-row justify-between items-end md:items-center gap-6 mb-10">
+                            <div>
+                                <h2 class="text-4xl font-bold tracking-tight text-slate-900">Command Center</h2>
+                                <p class="text-slate-500 mt-2 text-lg font-light">Centralized command for strategic initiatives.</p>
+                            </div>
+                            <button onclick="app.editProject(null)" class="btn-gradient-primary text-white text-xs font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition flex items-center gap-2 tracking-wide">
+                                <i class="fa-solid fa-plus"></i> Create New Project
+                            </button>
+                        </div>
+
+                        <div class="glass-panel p-8 overflow-hidden flex flex-col gap-6">
+                            <!-- Header Row -->
+                            <div class="grid grid-cols-12 gap-4 px-4 pb-4 border-b border-slate-200/60 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                                <div class="col-span-4">Project & Client</div>
+                                <div class="col-span-2">Lead</div>
+                                <div class="col-span-2">Status</div>
+                                <div class="col-span-2 text-right">Budget</div>
+                                <div class="col-span-2 text-right">Actions</div>
+                            </div>
+
+                            <!-- Projects List -->
+                            <div class="space-y-3">
+                                ${db.projects.map(p => {
+                                    const pTasks = db.tasks.filter(t => t.projectId === p.id);
+                                    const progress = pTasks.length ? Math.round((pTasks.filter(t=>t.status==='done').length / pTasks.length)*100) : 0;
+                                    
+                                    return `
+                                        <div onclick="app.editProject('${p.id}')" class="grid grid-cols-12 gap-4 items-center p-4 rounded-2xl bg-white/40 hover:bg-white/70 transition border border-white/50 cursor-pointer group hover:shadow-sm">
+                                            <div class="col-span-4 flex items-center gap-4">
+                                                <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 font-bold border border-white shadow-sm">
+                                                    ${p.name.substring(0,2).toUpperCase()}
+                                                </div>
+                                                <div>
+                                                    <h4 class="text-sm font-bold text-slate-800 group-hover:text-compass-brand transition">${p.name}</h4>
+                                                    <p class="text-[10px] text-slate-500 font-medium">${p.client}</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-span-2 flex items-center gap-2">
+                                                <div class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[8px] font-bold border border-white">
+                                                    ${p.manager ? p.manager.charAt(0) : 'U'}
+                                                </div>
+                                                <span class="text-xs text-slate-600 font-medium">${p.manager || 'Unassigned'}</span>
+                                            </div>
+
+                                            <div class="col-span-2">
+                                                <div class="flex items-center gap-2 mb-1.5">
+                                                    <span class="w-1.5 h-1.5 rounded-full ${progress === 100 ? 'bg-emerald-500' : 'bg-slate-500'}"></span>
+                                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">${progress === 100 ? 'Completed' : 'Active'}</span>
+                                                </div>
+                                                <div class="w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                                    <div class="h-full bg-slate-800 rounded-full" style="width: ${progress}%"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-span-2 text-right">
+                                                <span class="text-sm font-bold text-slate-700 font-mono">${p.budget || '-'}</span>
+                                            </div>
+
+                                            <div class="col-span-2 flex justify-end gap-2">
+                                                <button class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-slate-400 hover:text-slate-800 hover:shadow-sm transition border border-slate-100" title="Edit Settings">
+                                                    <i class="fa-solid fa-gear"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderDashboard(stage) {
+                const activeTasks = db.tasks.filter(t => t.status !== 'done');
+                const myProjects = db.projects.filter(p => p.team.includes(db.currentUser));
+                
+                if (this.selectedProject) {
+                    this.renderProjectDetail(stage, this.selectedProject);
+                    return;
+                }
+
+                stage.innerHTML = `
+                    <div class="mb-12 flex justify-between items-end">
+                        <div>
+                            <h2 class="text-4xl font-bold tracking-tight text-slate-800">Executive Dashboard</h2>
+                            <p class="text-slate-500 mt-2 text-lg font-light">Central command for operations.</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/40 px-4 py-2 rounded-full border border-white/40 shadow-sm"><span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span><span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Live</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="glass-panel p-8 flex flex-col justify-between h-48 group hover:bg-white/40 transition">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Active Projects</p>
+                            <div class="flex items-end justify-between"><span class="text-6xl font-light text-slate-800 tracking-tighter group-hover:scale-105 transition origin-left">${db.projects.length}</span><span class="text-[10px] font-bold text-slate-400 mb-2">In Pipeline</span></div>
+                        </div>
+                        <div class="glass-panel p-8 flex flex-col justify-between h-48 group hover:bg-white/40 transition">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Urgent Actions</p>
+                            <div class="flex items-end justify-between"><span class="text-6xl font-light text-rose-500 tracking-tighter group-hover:scale-105 transition origin-left">${db.tasks.filter(t=>t.priority==='high').length}</span><span class="text-[10px] font-bold text-slate-400 mb-2">High Priority</span></div>
+                        </div>
+                        <div class="glass-panel p-8 flex flex-col justify-between h-48 group hover:bg-white/40 transition">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Team Focus</p>
+                            <div class="flex items-end justify-between"><span class="text-4xl font-light text-slate-800 group-hover:scale-105 transition origin-left">High</span><span class="text-[10px] font-bold text-emerald-500 mb-2"><i class="fa-solid fa-bolt"></i> Optimal</span></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-12">
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="font-bold text-xl text-slate-800">My Active Projects</h3>
+                        </div>
+                        <div class="flex flex-col gap-6">
+                            ${myProjects.map(p => {
+                                const pTasks = db.tasks.filter(t => t.projectId === p.id);
+                                const progress = pTasks.length ? Math.round((pTasks.filter(t=>t.status==='done').length / pTasks.length)*100) : 0;
+                                return `
+                                    <div onclick="app.viewProject('${p.id}')" class="glass-panel p-8 hover:border-white/60 transition-all group cursor-pointer relative flex flex-col md:flex-row items-center gap-10">
+                                        <div class="flex-1 w-full md:w-auto">
+                                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">${p.client}</p>
+                                            <h4 class="text-2xl font-bold text-slate-800 group-hover:text-compass-brand transition truncate tracking-tight">${p.name}</h4>
+                                        </div>
+                                        <div class="flex-[1.5] w-full md:w-auto">
+                                            <div class="flex justify-between items-end mb-3">
+                                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Progress</span>
+                                                <span class="text-sm font-bold text-slate-800">${progress}%</span>
+                                            </div>
+                                            <div class="w-full bg-slate-200/50 h-2.5 rounded-full overflow-hidden shadow-inner">
+                                                <div class="bg-gradient-to-r from-slate-700 to-slate-900 h-full rounded-full transition-all duration-1000 shadow-md" style="width: ${progress}%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-6 w-full md:w-auto justify-end">
+                                            <div class="flex -space-x-4">
+                                                ${p.team.map(uid => `<div class="w-12 h-12 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-slate-600 shadow-soft">U</div>`).join('')}
+                                            </div>
+                                            <div class="w-14 h-14 rounded-full bg-white/60 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:bg-slate-900 group-hover:shadow-lg transition shadow-sm border border-slate-100">
+                                                <i class="fa-solid fa-chevron-right"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            },
+
+            // --- PROJECT DETAIL VIEW (READ-ONLY) ---
+            renderProjectDetail(container, pId) {
+                const p = db.projects.find(proj => proj.id === pId);
+                const pTasks = db.tasks.filter(t => t.projectId === pId);
+                const updates = p.updates || [];
+
+                // Simulation Date for visual logic (Matches Calendar "Today")
+                const simToday = new Date('2023-11-24');
+                const currentMilestoneIndex = p.milestones.findIndex(m => new Date(m.date) >= simToday);
+
+                container.innerHTML = `
+                    <div class="flex items-center justify-between mb-10">
+                        <div class="flex items-center gap-6">
+                            <button onclick="app.closeProjectView()" class="w-14 h-14 rounded-full bg-white/60 border border-slate-200 flex items-center justify-center hover:shadow-lg transition text-slate-500 hover:text-slate-900 shadow-sm">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                            <div>
+                                <h2 class="text-3xl font-bold text-slate-900 tracking-tight">${p.name}</h2>
+                                <p class="text-sm text-slate-500 font-medium">${p.client}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-8">
+                            <!-- Brief Card (Read Only) -->
+                            <div class="glass-panel p-10">
+                                <h3 class="font-bold text-lg text-slate-800 mb-6">Brief</h3>
+                                <p class="text-slate-600 leading-relaxed mb-8 text-lg font-light">${p.description}</p>
+                                <div class="flex gap-4">
+                                    <button onclick="app.toggleSpecsModal()" class="px-8 py-3 btn-gradient-primary text-white rounded-full text-xs font-bold shadow-lg hover:-translate-y-0.5 transition">View Specs</button>
+                                </div>
+                            </div>
+
+                            <!-- Project Updates Feed -->
+                            <div class="glass-panel p-10">
+                                <div class="flex justify-between items-center mb-8">
+                                    <h3 class="font-bold text-lg text-slate-800">Project Feed & Updates</h3>
+                                    <button onclick="app.toggleUpdateModal()" class="btn-gradient-primary text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition flex items-center gap-2">
+                                        <i class="fa-solid fa-pen-to-square"></i> Post Report
+                                    </button>
+                                </div>
+                                <div class="space-y-8">
+                                    ${updates.length > 0 ? updates.map(u => {
+                                        const user = db.team.find(tm => tm.id === u.userId) || { name: 'Gray (You)', avatar: 'GR', color: 'bg-slate-200 text-slate-700 border-slate-300' };
+                                        return `
+                                            <div class="border-l-2 border-slate-200 pl-6 relative">
+                                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-slate-200"></div>
+                                                <div class="flex items-center gap-3 mb-2">
+                                                    <div class="w-6 h-6 rounded-full ${user.color.split(' ')[0]} flex items-center justify-center text-[8px] font-bold border border-white/50 text-slate-600">${user.avatar}</div>
+                                                    <span class="text-xs font-bold text-slate-900">${user.name}</span>
+                                                    <span class="text-[10px] text-slate-400">• ${u.timestamp}</span>
+                                                    <span class="text-[9px] font-bold uppercase tracking-widest bg-slate-100 text-slate-500 px-2 py-0.5 rounded border border-slate-200">${u.phase}</span>
+                                                </div>
+                                                <h4 class="text-sm font-bold text-slate-800 mb-1">${u.title}</h4>
+                                                <p class="text-sm text-slate-600 leading-relaxed mb-4">${u.description}</p>
+                                                ${u.images && u.images.length > 0 ? `<div class="flex gap-3 overflow-x-auto pb-2">${u.images.map(img => `<div class="h-24 w-32 rounded-xl overflow-hidden border border-slate-200 shadow-sm shrink-0 cursor-pointer hover:opacity-90 transition"><img src="${img}" class="w-full h-full object-cover"></div>`).join('')}</div>` : ''}
+                                            </div>
+                                        `;
+                                    }).join('') : `<div class="text-center py-8"><div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 text-slate-300"><i class="fa-solid fa-comments"></i></div><p class="text-sm text-slate-400">No updates yet.</p></div>`}
+                                </div>
+                            </div>
+
+                            <!-- Active Tasks Card (Read Only) -->
+                            <div class="glass-panel p-10">
+                                <div class="flex justify-between items-center mb-8">
+                                    <h3 class="font-bold text-lg text-slate-800">Active Tasks</h3>
+                                </div>
+                                <div class="space-y-4">
+                                    ${pTasks.map(t => {
+                                        const u = db.team.find(team => team.id === t.assigneeId) || { name: 'Gray', avatar: 'GR', color: 'bg-slate-200 text-slate-700 border-slate-300' };
+                                        
+                                        return `
+                                            <div class="flex items-center justify-between p-5 bg-white/30 rounded-3xl border border-white/40 hover:bg-white/50 hover:shadow-sm transition cursor-pointer group">
+                                                <div class="flex items-center gap-5">
+                                                    <div class="w-6 h-6 rounded-full border-2 border-slate-300 group-hover:border-compass-brand transition"></div>
+                                                    <span class="text-sm font-bold text-slate-700">${t.title}</span>
+                                                </div>
+                                                <div class="flex items-center gap-3">
+                                                    <div class="flex items-center gap-2 bg-white/40 pr-3 rounded-full border border-white/30 p-0.5" title="Assigned to ${u.name}">
+                                                        <div class="w-6 h-6 rounded-full ${u.color.split(' ')[0]} flex items-center justify-center text-[8px] font-bold text-slate-600">${u.avatar}</div>
+                                                        <span class="text-[10px] font-bold text-slate-500">${u.name}</span>
+                                                    </div>
+                                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-white/40 px-3 py-1 rounded-full border border-white/50">${t.status}</span>
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Column -->
+                        <div class="space-y-8">
+                            <div class="glass-panel p-8">
+                                <h3 class="font-bold text-sm uppercase tracking-widest text-slate-400 mb-6">Important Resources</h3>
+                                <div class="space-y-3">
+                                    ${(p.links || []).map(l => `<a href="${l.url}" target="_blank" class="flex items-center gap-4 p-3 rounded-2xl bg-white/40 hover:bg-white/60 transition group border border-white/50 hover:shadow-sm"><div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-slate-600 shadow-sm group-hover:scale-105 transition"><i class="fa-brands ${l.icon} text-lg"></i></div><div class="flex-1 overflow-hidden"><p class="text-xs font-bold text-slate-700 truncate">${l.name}</p><p class="text-[10px] text-slate-400 truncate">External Link</p></div><i class="fa-solid fa-arrow-up-right-from-square text-slate-300 text-xs group-hover:text-slate-500 transition"></i></a>`).join('')}
+                                    ${(p.files || []).map(f => `<div class="flex items-center gap-4 p-3 rounded-2xl bg-white/40 border border-white/50 group cursor-pointer hover:bg-white/60 hover:shadow-sm transition"><div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 shadow-inner group-hover:text-slate-700 transition"><i class="fa-solid fa-file${f.type === 'pdf' ? '-pdf' : f.type === 'doc' ? '-word' : f.type === 'ppt' ? '-powerpoint' : ''} text-sm"></i></div><div class="flex-1 overflow-hidden"><p class="text-xs font-bold text-slate-700 truncate">${f.name}</p><p class="text-[10px] text-slate-400 uppercase tracking-wider">${f.type.toUpperCase()}</p></div><i class="fa-solid fa-download text-slate-300 text-xs group-hover:text-slate-500 transition"></i></div>`).join('')}
+                                    ${(!p.links?.length && !p.files?.length) ? '<p class="text-xs text-slate-400 italic">No resources attached.</p>' : ''}
+                                </div>
+                            </div>
+
+                            <div class="glass-panel p-8">
+                                <h3 class="font-bold text-sm uppercase tracking-widest text-slate-400 mb-8">Milestones</h3>
+                                <div class="space-y-0 pl-3">
+                                    ${p.milestones.map((m, i) => {
+                                        // Determine Status
+                                        let status = 'future';
+                                        if (i < currentMilestoneIndex || currentMilestoneIndex === -1) status = 'completed';
+                                        if (i === currentMilestoneIndex) status = 'current';
+                                        
+                                        // Visual Styles
+                                        let marker = '';
+                                        let lineClass = 'border-slate-200';
+                                        let textClass = 'text-slate-400';
+                                        
+                                        if (status === 'completed') {
+                                            marker = `<div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-emerald-500 border-4 border-emerald-100 shadow-sm flex items-center justify-center"><i class="fa-solid fa-check text-white text-[6px]"></i></div>`;
+                                            lineClass = 'border-emerald-500/30';
+                                            textClass = 'text-slate-600';
+                                        } else if (status === 'current') {
+                                            marker = `<div class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-compass-brand border-4 border-slate-200 shadow-glow animate-pulse"></div>`;
+                                            lineClass = 'border-slate-200';
+                                            textClass = 'text-slate-800';
+                                        } else {
+                                            marker = `<div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-white border-4 border-slate-200 shadow-sm"></div>`;
+                                            textClass = 'text-slate-400';
+                                        }
+
+                                        return `
+                                            <div class="relative pl-10 pb-10 border-l ${lineClass} last:border-0 last:pb-0">
+                                                ${marker}
+                                                <div class="flex justify-between items-start">
+                                                    <div>
+                                                        <p class="text-base font-bold ${status === 'current' ? 'text-compass-brand' : textClass}">${m.name}</p>
+                                                        <p class="text-xs text-slate-400 mt-1">${new Date(m.date).toLocaleDateString()}</p>
+                                                    </div>
+                                                    ${status === 'current' ? '<span class="text-[9px] font-bold uppercase tracking-widest bg-slate-100 text-compass-brand px-2 py-1 rounded border border-slate-200 animate-pulse">In Progress</span>' : ''}
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            closeProjectView() {
+                this.selectedProject = null;
+                this.navigate('dashboard');
+            },
+            viewProject(id) {
+                this.navigate('dashboard');
+                this.selectedProject = id;
+            },
+            
+            toggleTaskFilterMenu(e) {
+                if(e) e.stopPropagation();
+                const menu = document.getElementById('task-filter-menu');
+                if (menu) menu.classList.toggle('hidden');
+            },
+
+            toggleCalendarFilterMenu(e) {
+                if(e) e.stopPropagation();
+                const menu = document.getElementById('calendar-filter-menu');
+                if (menu) menu.classList.toggle('hidden');
+            },
+
+            toggleTaskFilter(id) {
+                if (this.visibleTaskAssignees.includes(id)) {
+                    this.visibleTaskAssignees = this.visibleTaskAssignees.filter(uid => uid !== id);
+                } else {
+                    this.visibleTaskAssignees.push(id);
+                }
+                this.renderTaskColumns();
+            },
+
+            toggleSpecsModal() {
+                const m = document.getElementById('specs-modal');
+                if (m.classList.contains('hidden')) { 
+                    const p = db.projects.find(proj => proj.id === this.selectedProject);
+                    if(p) {
+                        document.getElementById('spec-client').innerText = p.client || 'N/A';
+                        document.getElementById('spec-email').innerText = p.clientEmail || 'No email on file';
+                        document.getElementById('spec-budget').innerText = p.budget || 'TBD';
+                        document.getElementById('spec-manager').innerText = p.manager || 'Unassigned';
+                    }
+                    m.classList.remove('hidden'); 
+                } else { 
+                    m.classList.add('hidden'); 
+                }
+            },
+
+            // --- SETTINGS ACTIONS ---
+            saveProfileSettings(btn) {
+                const originalText = btn.innerHTML;
+                const originalBg = btn.className; 
+                
+                // Simulate saving state
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Saving...';
+                btn.classList.add('opacity-75', 'cursor-wait');
+                
+                setTimeout(() => {
+                    // Success state
+                    btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Saved';
+                    btn.classList.remove('btn-gradient-primary', 'opacity-75', 'cursor-wait');
+                    btn.classList.add('bg-emerald-500', 'text-white', 'shadow-lg');
+                    
+                    // Reset after delay
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.className = "btn-gradient-primary px-8 py-3 rounded-full text-xs font-bold text-white shadow-lg hover:shadow-xl transition";
+                    }, 2000);
+                }, 1000);
+            },
+
+            connectNewIntegration() {
+                alert('Opening integration marketplace...');
+            },
+
+            // --- PROJECT SETTINGS (EDIT MODE) ---
+            toggleProjectModal() {
+                const m = document.getElementById('project-modal');
+                if (m.classList.contains('hidden')) { 
+                    // Reset temp resources when opening, but don't clear if already populated
+                    // Logic moved to editProject for proper reset
+                }
+                m.classList.toggle('hidden');
+            },
+
+            editProject(id) {
+                this.toggleProjectModal();
+                const title = document.getElementById('project-modal-title');
+                const btn = document.getElementById('project-save-btn');
+                const container = document.getElementById('proj-milestones-container');
+                container.innerHTML = ''; 
+                this.tempResources = []; // Reset temp resources
+
+                if (id) {
+                    // Edit Mode
+                    const p = db.projects.find(proj => proj.id === id);
+                    if (!p) return;
+                    
+                    title.innerText = "Project Settings";
+                    btn.innerHTML = '<i class="fa-solid fa-save"></i> Save Changes';
+                    document.getElementById('proj-id').value = p.id;
+                    document.getElementById('proj-name').value = p.name;
+                    document.getElementById('proj-client').value = p.client;
+                    document.getElementById('proj-email').value = p.clientEmail || '';
+                    document.getElementById('proj-budget').value = p.budget || '';
+                    document.getElementById('proj-desc').value = p.description || '';
+                    document.getElementById('proj-start').value = p.start;
+                    document.getElementById('proj-end').value = p.end;
+                    
+                    this.populateProjectTeam(p.team);
+                    
+                    p.milestones.forEach((m, idx) => {
+                        this.addMilestoneInput(m.name, m.date);
+                    });
+
+                    // Init resources
+                    if (p.links) p.links.forEach(l => this.tempResources.push({ type: 'link', ...l }));
+                    if (p.files) p.files.forEach(f => this.tempResources.push({ type: 'file', ...f }));
+                    this.renderResourceList();
+
+                } else {
+                    // Create Mode
+                    title.innerText = "Initiate Project";
+                    btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Launch Project';
+                    document.getElementById('proj-id').value = '';
+                    document.getElementById('proj-name').value = '';
+                    document.getElementById('proj-client').value = '';
+                    document.getElementById('proj-email').value = '';
+                    document.getElementById('proj-budget').value = '';
+                    document.getElementById('proj-desc').value = '';
+                    document.getElementById('proj-start').value = '';
+                    document.getElementById('proj-end').value = '';
+                    this.populateProjectTeam([]);
+                    this.addMilestoneInput(); 
+                    this.renderResourceList(); // Clear list
+                }
+            },
+
+            populateProjectTeam(selectedIds) {
+                const container = document.getElementById('proj-team-select');
+                container.innerHTML = `
+                    <label class="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-full cursor-pointer bg-slate-50 hover:bg-white transition select-none">
+                        <input type="checkbox" value="admin" checked disabled class="accent-slate-900">
+                        <span class="text-xs font-bold text-slate-700">Gray (You)</span>
+                    </label>
+                    ${db.team.map(u => `
+                        <label class="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-full cursor-pointer hover:bg-white transition select-none">
+                            <input type="checkbox" value="${u.id}" class="accent-slate-900" ${selectedIds && selectedIds.includes(u.id) ? 'checked' : ''}>
+                            <span class="text-xs font-bold text-slate-600">${u.name}</span>
+                        </label>
+                    `).join('')}
+                `;
+            },
+
+            addMilestoneInput(name = '', date = '') {
+                const container = document.getElementById('proj-milestones-container');
+                const div = document.createElement('div');
+                div.className = "flex gap-2 animate-in fade-in slide-in-from-top-1 duration-300";
+                div.innerHTML = `
+                    <input type="text" placeholder="Phase Name" value="${name}" class="flex-1 px-4 py-2 text-sm focus:ring-1 focus:ring-slate-200 milestone-name">
+                    <input type="date" value="${date}" class="w-40 px-4 py-2 text-sm text-slate-500 focus:ring-1 focus:ring-slate-200 milestone-date">
+                    <button onclick="this.parentElement.remove()" class="w-8 h-9 flex items-center justify-center text-red-400 hover:text-red-600"><i class="fa-solid fa-trash text-xs"></i></button>
+                `;
+                container.appendChild(div);
+            },
+
+            // --- RESOURCE MANAGEMENT LOGIC ---
+            renderResourceList() {
+                const list = document.getElementById('proj-resources-list');
+                list.innerHTML = this.tempResources.map((r, i) => `
+                    <div class="flex items-center justify-between p-2 bg-white rounded-xl border border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-500">
+                                <i class="fa-${r.type === 'link' ? 'brands fa-' + (r.icon || 'google-drive') : 'solid fa-file'} text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-700">${r.name}</p>
+                                <p class="text-[9px] text-slate-400">${r.type === 'link' ? 'Link' : r.type.toUpperCase()}</p>
+                            </div>
+                        </div>
+                        <button onclick="app.removeResource(${i})" class="w-6 h-6 rounded-full hover:bg-slate-100 text-slate-400 hover:text-red-500 flex items-center justify-center transition">
+                            <i class="fa-solid fa-times text-[10px]"></i>
+                        </button>
+                    </div>
+                `).join('');
+            },
+
+            addResourceLink() {
+                const name = document.getElementById('new-res-name').value;
+                const url = document.getElementById('new-res-url').value;
+                if(!name || !url) return;
+                
+                // Simple icon detection
+                let icon = 'google-drive';
+                if(url.includes('figma')) icon = 'figma';
+                if(url.includes('dropbox')) icon = 'dropbox';
+                
+                this.tempResources.push({ type: 'link', name, url, icon });
+                this.renderResourceList();
+                
+                document.getElementById('new-res-name').value = '';
+                document.getElementById('new-res-url').value = '';
+            },
+
+            handleResourceFile(input) {
+                if (input.files && input.files.length > 0) {
+                    const file = input.files[0];
+                    const ext = file.name.split('.').pop();
+                    this.tempResources.push({ type: 'file', name: file.name, type: ext }); // Mock upload
+                    this.renderResourceList();
+                    input.value = ''; // Reset
+                }
+            },
+
+            removeResource(index) {
+                this.tempResources.splice(index, 1);
+                this.renderResourceList();
+            },
+
+            saveProject() {
+                const id = document.getElementById('proj-id').value;
+                const name = document.getElementById('proj-name').value;
+                const client = document.getElementById('proj-client').value;
+                
+                if (!name || !client) return;
+
+                const team = [];
+                document.querySelectorAll('#proj-team-select input:checked').forEach(cb => team.push(cb.value));
+
+                const milestones = [];
+                document.querySelectorAll('#proj-milestones-container > div').forEach((row, idx) => {
+                    const mName = row.querySelector('.milestone-name').value;
+                    const mDate = row.querySelector('.milestone-date').value;
+                    if(mName && mDate) { milestones.push({ id: `nm-${Date.now()}-${idx}`, name: mName, date: mDate }); }
+                });
+
+                // Separate resources
+                const links = this.tempResources.filter(r => r.type === 'link').map(r => ({ name: r.name, url: r.url, icon: r.icon }));
+                const files = this.tempResources.filter(r => r.type !== 'link').map(r => ({ name: r.name, type: r.type }));
+
+                const projectData = {
+                    name, client,
+                    clientEmail: document.getElementById('proj-email').value,
+                    budget: document.getElementById('proj-budget').value,
+                    description: document.getElementById('proj-desc').value,
+                    start: document.getElementById('proj-start').value,
+                    end: document.getElementById('proj-end').value,
+                    team, milestones, links, files
+                };
+
+                if (id) {
+                    const idx = db.projects.findIndex(p => p.id === id);
+                    if (idx !== -1) {
+                        db.projects[idx] = { ...db.projects[idx], ...projectData };
+                    }
+                } else {
+                    db.projects.push({ 
+                        id: 'p' + Date.now(), 
+                        ...projectData, 
+                        updates: [], 
+                        deliverables: [],
+                        manager: 'Gray' 
+                    });
+                }
+
+                this.toggleProjectModal();
+                this.navigate('command');
+            },
+
+            // --- UPDATE/REPORT MODAL LOGIC ---
+            toggleUpdateModal() {
+                const m = document.getElementById('update-modal');
+                if (m.classList.contains('hidden')) { 
+                    this.populateUpdateModal();
+                    m.classList.remove('hidden');
+                } else {
+                    m.classList.add('hidden');
+                }
+            },
+
+            populateUpdateModal() {
+                const p = db.projects.find(proj => proj.id === this.selectedProject);
+                if(!p) return;
+                
+                const phaseSelect = document.getElementById('update-phase');
+                if (phaseSelect) {
+                    phaseSelect.innerHTML = (p.milestones || []).map(m => `<option value="${m.name}">${m.name}</option>`).join('') + `<option value="General">General Update</option>`;
+                }
+                
+                if(document.getElementById('update-title')) document.getElementById('update-title').value = '';
+                if(document.getElementById('update-desc')) document.getElementById('update-desc').value = '';
+                if(document.getElementById('file-label')) {
+                    document.getElementById('file-label').innerText = 'Click to upload images';
+                    document.getElementById('file-label').classList.remove('text-emerald-500', 'font-bold');
+                }
+            },
+
+            handleFileSelect(input) {
+                const label = document.getElementById('file-label');
+                if (input.files && input.files.length > 0) {
+                    label.innerText = `${input.files.length} file(s) selected`;
+                    label.classList.add('text-emerald-500', 'font-bold');
+                } else {
+                    label.innerText = 'Click to upload images';
+                    label.classList.remove('text-emerald-500', 'font-bold');
+                }
+            },
+
+            submitUpdate() {
+                const title = document.getElementById('update-title').value;
+                const desc = document.getElementById('update-desc').value;
+                const phase = document.getElementById('update-phase').value;
+                
+                if(!title) return;
+                
+                const p = db.projects.find(proj => proj.id === this.selectedProject);
+                if(!p) return;
+                
+                if(!p.updates) p.updates = [];
+                
+                p.updates.unshift({
+                    id: 'up' + Date.now(),
+                    userId: db.currentUser,
+                    title: title,
+                    description: desc,
+                    phase: phase,
+                    timestamp: 'Just now',
+                    images: [] 
+                });
+                
+                this.toggleUpdateModal();
+                this.renderProjectDetail(document.getElementById('app-view'), this.selectedProject); 
+            },
+
+            renderTasks(stage) {
+                stage.innerHTML = `
+                    <div class="flex justify-between items-center mb-12">
+                        <div>
+                            <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Task Compass</h2>
+                            <p class="text-slate-500 mt-2 font-light">Refine, delegate, and monitor phases.</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="relative z-20">
+                                <button onclick="app.toggleTaskFilterMenu(event)" class="flex items-center gap-2 bg-white/60 px-5 py-3 rounded-full border border-white/60 text-slate-600 text-xs font-bold hover:bg-white hover:shadow-sm transition">
+                                    <i class="fa-solid fa-filter"></i> Filter <i class="fa-solid fa-chevron-down text-[10px] opacity-50"></i>
+                                </button>
+                                
+                                <div id="task-filter-menu" class="absolute left-0 top-full mt-2 w-64 bg-white/80 backdrop-blur-2xl border border-white/60 rounded-3xl shadow-floating p-6 hidden animate-in fade-in zoom-in-95 duration-200">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Visible Team Members</p>
+                                    <label class="flex items-center gap-3 cursor-pointer mb-3 p-2 hover:bg-white/50 rounded-xl transition -mx-2">
+                                        <input type="checkbox" onchange="app.toggleTaskFilter('admin')" ${this.visibleTaskAssignees.includes('admin') ? 'checked' : ''} class="w-4 h-4 rounded text-slate-800 focus:ring-0 cursor-pointer border-slate-300">
+                                        <span class="text-xs font-bold text-slate-700">Me (Gray)</span>
+                                    </label>
+                                    ${db.team.map(u => `
+                                        <label class="flex items-center gap-3 cursor-pointer mb-2 p-2 hover:bg-white/50 rounded-xl transition -mx-2">
+                                            <input type="checkbox" onchange="app.toggleTaskFilter('${u.id}')" ${this.visibleTaskAssignees.includes(u.id) ? 'checked' : ''} class="w-4 h-4 rounded text-slate-400 focus:ring-0 cursor-pointer border-slate-300">
+                                            <div class="w-2.5 h-2.5 rounded-full ${u.color.split(' ')[0].replace('bg-', 'bg-')}"></div>
+                                            <span class="text-xs font-medium text-slate-500 hover:text-slate-800 transition">${u.name}</span>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <button onclick="app.toggleNewTaskModal()" class="btn-gradient-primary text-white text-xs font-bold px-6 py-2.5 rounded-full shadow-lg hover:shadow-xl transition flex items-center gap-2 hover:-translate-y-0.5">
+                                <i class="fa-solid fa-plus"></i> New Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="task-columns-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Columns loaded via JS -->
+                    </div>
+                `;
+                this.renderTaskColumns();
+            },
+
+            renderTaskColumns() {
+                const container = document.getElementById('task-columns-container');
+                if(container) {
+                    container.innerHTML = `
+                        ${this.renderColumn('To Do', 'todo')}
+                        ${this.renderColumn('In Progress', 'inprogress')}
+                        ${this.renderColumn('Done', 'done')}
+                    `;
+                }
+            },
+
+            renderColumn(label, status) {
+                let tasks = db.tasks.filter(t => t.status === status);
+                // Filter by visible assignees
+                tasks = tasks.filter(t => this.visibleTaskAssignees.includes(t.assigneeId));
+
+                return `
+                    <div class="flex flex-col gap-8">
+                        <div class="flex items-center justify-between px-4">
+                            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">${label}</span>
+                            <span class="text-[10px] font-bold bg-white/50 text-slate-500 px-3 py-1 rounded-full shadow-sm border border-white/50">${tasks.length}</span>
+                        </div>
+                        <div class="min-h-[500px] flex flex-col gap-5 kanban-column p-4 rounded-[2.5rem]" 
+                             ondragover="app.allowDrop(event)" 
+                             ondrop="app.drop(event, '${status}')">
+                            ${tasks.map(t => {
+                                const p = db.projects.find(pj => pj.id === t.projectId);
+                                const u = db.team.find(team => team.id === t.assigneeId) || { name: 'Gray', avatar: 'GR' };
+                                const isPriority = t.priority === 'high';
+                                
+                                return `
+                                    <div draggable="true" 
+                                         ondragstart="app.drag(event, '${t.id}')"
+                                         onclick="app.toggleTaskModal('${t.id}')"
+                                         class="task-card glass-panel p-7 hover:shadow-floating transition-all group cursor-pointer active:cursor-grabbing !bg-gradient-to-br !from-white/40 !to-indigo-50/20">
+                                        <div class="flex justify-between mb-4 pointer-events-none">
+                                            <span class="text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-widest bg-white/40 text-slate-500 border border-white/50 shadow-sm">${p?.name || 'General'}</span>
+                                            ${isPriority ? '<span class="text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-widest bg-rose-50/50 text-rose-500 border border-rose-100 shadow-sm">High</span>' : ''}
+                                        </div>
+                                        <h4 class="font-bold text-sm mb-6 text-slate-800 transition-colors pointer-events-none leading-snug tracking-tight">${t.title}</h4>
+                                        <div class="flex items-center justify-between pt-5 border-t border-slate-200/30 pointer-events-none">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-7 h-7 rounded-full bg-white/40 text-[8px] text-slate-600 flex items-center justify-center font-bold border border-white/50 shadow-sm">${u.avatar}</div>
+                                            </div>
+                                            <span class="text-[10px] font-bold text-slate-400 bg-white/30 px-2 py-1 rounded-lg">${t.due ? new Date(t.due).toLocaleDateString('en-US', {month:'short', day:'numeric'}) : ''}</span>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderCalendar(stage) {
+                stage.innerHTML = `
+                    <div class="flex flex-col h-full gap-8">
+                        <!-- Top Control Bar -->
+                        <div class="flex flex-col md:flex-row justify-between items-end md:items-center gap-6">
+                            <div>
+                                <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Calendar</h2>
+                                <p class="text-slate-500 mt-2 font-light">Manage team schedules and deadlines.</p>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <!-- Calendar Filters Dropdown -->
+                                <div class="relative z-20">
+                                    <button onclick="app.toggleCalendarFilterMenu(event)" class="flex items-center gap-2 bg-white/60 px-5 py-3 rounded-full border border-white/60 text-slate-600 text-xs font-bold hover:bg-white hover:shadow-sm transition">
+                                        <i class="fa-solid fa-filter"></i> Filters <i class="fa-solid fa-chevron-down text-[10px] opacity-50"></i>
+                                    </button>
+                                    
+                                    <div id="calendar-filter-menu" class="absolute right-0 top-full mt-2 w-64 bg-white/80 backdrop-blur-2xl border border-white/60 rounded-3xl shadow-floating p-6 hidden animate-in fade-in zoom-in-95 duration-200">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Visible Calendars</p>
+                                        <label class="flex items-center gap-3 cursor-pointer mb-3 p-2 hover:bg-white/50 rounded-xl transition -mx-2">
+                                            <input type="checkbox" checked disabled class="w-4 h-4 rounded text-slate-800 focus:ring-0 cursor-pointer border-slate-300">
+                                            <span class="text-xs font-bold text-slate-700">Me (Gray)</span>
+                                        </label>
+                                        ${db.team.map(u => `
+                                            <label class="flex items-center gap-3 cursor-pointer mb-2 p-2 hover:bg-white/50 rounded-xl transition -mx-2">
+                                                <input type="checkbox" onchange="calendar.toggleVisibility('${u.id}')" ${calendar.visibleCalendars.includes(u.id) ? 'checked' : ''} class="w-4 h-4 rounded text-slate-400 focus:ring-0 cursor-pointer border-slate-300">
+                                                <div class="w-2.5 h-2.5 rounded-full ${u.color.split(' ')[0].replace('bg-', 'bg-')}"></div>
+                                                <span class="text-xs font-medium text-slate-500 hover:text-slate-800 transition">${u.name}</span>
+                                            </label>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <div class="w-px h-8 bg-slate-200"></div>
+
+                                <button onclick="calendar.openDate(new Date().getDate())" class="btn-gradient-primary text-white px-8 py-3 rounded-full text-xs font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition flex items-center gap-2">
+                                    <i class="fa-solid fa-plus"></i> New Event
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Calendar Container -->
+                        <div id="calendar-grid-container" class="flex-1 glass-panel overflow-hidden shadow-floating !bg-white/30 flex flex-col min-h-[700px]">
+                            <!-- Content loaded via renderCalendarGrid -->
+                        </div>
+                    </div>
+                `;
+                this.renderCalendarGrid();
+            },
+
+            renderCalendarGrid() {
+                const container = document.getElementById('calendar-grid-container');
+                if(!container) return;
+
+                const daysInMonth = new Date(calendar.currentYear, calendar.currentMonth + 1, 0).getDate();
+                const startDay = new Date(calendar.currentYear, calendar.currentMonth, 1).getDay();
+                const totalSlots = startDay + daysInMonth;
+                const rows = Math.ceil(totalSlots / 7);
+                const gridRowsClass = rows === 5 ? 'grid-rows-5' : 'grid-rows-6';
+
+                container.innerHTML = `
+                    <!-- Month Nav Header -->
+                    <div class="px-8 py-6 border-b border-white/40 flex justify-between items-center bg-white/20">
+                        <div class="flex items-center gap-6">
+                            <h2 class="text-3xl font-bold text-slate-800 tracking-tight">November 2023</h2>
+                            <div class="flex gap-2">
+                                <button class="w-10 h-10 rounded-full bg-white/40 border border-white/50 hover:bg-white flex items-center justify-center text-slate-600 transition shadow-sm hover:shadow-md"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                                <button class="w-10 h-10 rounded-full bg-white/40 border border-white/50 hover:bg-white flex items-center justify-center text-slate-600 transition shadow-sm hover:shadow-md"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex bg-white/40 p-1.5 rounded-xl border border-white/40 shadow-inner">
+                            <button class="px-6 py-2 bg-white shadow-sm rounded-lg text-xs font-bold text-slate-800 transition">Month</button>
+                            <button class="px-6 py-2 hover:bg-white/50 rounded-lg text-xs font-bold text-slate-500 transition">Week</button>
+                            <button class="px-6 py-2 hover:bg-white/50 rounded-lg text-xs font-bold text-slate-500 transition">Day</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Days Header -->
+                    <div class="grid grid-cols-7 border-b border-white/40 text-center py-4 bg-white/10">
+                        ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">${d}</span>`).join('')}
+                    </div>
+                    
+                    <!-- Grid -->
+                    <div class="flex-1 grid grid-cols-7 ${gridRowsClass} bg-white/5">
+                        ${Array.from({length: rows * 7}, (_, i) => {
+                            const day = i - startDay + 1;
+                            const isCurrent = day > 0 && day <= daysInMonth;
+                            const dateStr = `2023-11-${String(day).padStart(2, '0')}`;
+                            
+                            const dayEvents = isCurrent ? db.events.filter(e => e.date === dateStr && calendar.visibleCalendars.includes(e.ownerId)) : [];
+                            const dayTasks = isCurrent ? db.tasks.filter(t => t.due === dateStr && (calendar.visibleCalendars.includes(t.assigneeId) || t.assigneeId === db.currentUser)) : [];
+                            
+                            const dayMilestones = [];
+                            if(isCurrent) {
+                                db.projects.forEach(proj => {
+                                    const relevantUsers = [db.currentUser, ...calendar.visibleCalendars];
+                                    const isRelevant = proj.team.some(memberId => relevantUsers.includes(memberId));
+                                    
+                                    if(isRelevant) {
+                                        proj.milestones.forEach(m => {
+                                            if(m.date === dateStr) dayMilestones.push({...m, projName: proj.name});
+                                        });
+                                    }
+                                });
+                            }
+
+                            // Determine styling for "today" (Nov 24)
+                            const isToday = day === 24;
+
+                            return `
+                                <div onclick="${isCurrent ? `calendar.openDate(${day})` : ''}" class="border-r border-b border-white/30 p-3 hover:bg-white/20 transition relative group cursor-pointer ${isCurrent ? 'bg-transparent' : 'bg-slate-50/10'} flex flex-col gap-2 min-h-[120px]">
+                                    <div class="flex justify-between items-start">
+                                        <span class="text-sm font-bold ${isToday ? 'bg-slate-800 text-white w-8 h-8 rounded-full flex items-center justify-center shadow-lg' : 'text-slate-400'}">${isCurrent ? day : ''}</span>
+                                        ${isCurrent && isToday ? '<span class="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">TODAY</span>' : ''}
+                                        ${isCurrent && !isToday ? '<button class="opacity-0 group-hover:opacity-100 w-6 h-6 rounded-full bg-white/50 hover:bg-white flex items-center justify-center text-slate-400 hover:text-slate-900 transition"><i class="fa-solid fa-plus text-[10px]"></i></button>' : ''}
+                                    </div>
+                                    
+                                    <div class="space-y-1.5 flex-1 overflow-y-auto custom-scrollbar">
+                                        ${dayEvents.map(e => {
+                                            const isMe = e.ownerId === 'admin';
+                                            const owner = db.team.find(u => u.id === e.ownerId);
+                                            const style = isMe ? 'bg-slate-800 text-white shadow-md border-transparent' : 'bg-white border border-slate-200 text-slate-600 shadow-sm';
+                                            return `<div onclick="calendar.openEvent(event, '${e.id}', 'event')" class="text-[10px] font-bold px-3 py-1.5 rounded-lg truncate ${style} cursor-pointer hover:scale-[1.02] transition">${e.title}</div>`;
+                                        }).join('')}
+
+                                        ${dayMilestones.map(m => `
+                                            <div onclick="calendar.openEvent(event, '${m.id}', 'milestone')" class="text-[10px] font-bold px-3 py-1.5 rounded-lg border bg-purple-50 text-purple-600 border-purple-100 truncate cursor-pointer hover:bg-purple-100 transition flex items-center gap-1.5">
+                                                <i class="fa-solid fa-flag text-[8px]"></i> ${m.projName}
+                                            </div>
+                                        `).join('')}
+
+                                        ${dayTasks.map(t => {
+                                            const isDone = t.status === 'done';
+                                            return `<div onclick="calendar.openEvent(event, '${t.id}', 'task')" class="text-[10px] font-bold px-3 py-1.5 rounded-lg border truncate ${isDone ? 'bg-slate-50 text-slate-400 line-through border-transparent' : 'bg-white text-slate-700 border-l-4 border-l-slate-400 border-t-white border-r-white border-b-white shadow-sm'} cursor-pointer hover:border-slate-300 transition group flex items-center gap-2">
+                                                ${!isDone ? `<i class="fa-regular fa-circle text-[8px] text-slate-400"></i>` : ''}
+                                                ${t.title}
+                                            </div>`;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            },
+
+            renderTools(stage) {
+                stage.innerHTML = `
+                    <div class="flex justify-between items-center mb-10">
+                        <div>
+                            <h2 class="text-3xl font-bold text-slate-900 tracking-tight">AI Toolkit</h2>
+                            <p class="text-slate-500 mt-2 font-light">Access your subscribed creative engines.</p>
+                        </div>
+                        <button onclick="app.toggleToolRequestModal()" class="btn-gradient-primary text-white text-xs font-bold px-6 py-2.5 rounded-full shadow-lg hover:shadow-xl transition flex items-center gap-2 hover:-translate-y-0.5">
+                            <i class="fa-solid fa-plus"></i> Request Tool
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${db.tools.map(tool => `
+                            <div class="glass-panel p-6 hover:shadow-floating transition-all group cursor-pointer flex flex-col h-full hover:border-white/60">
+                                <div class="flex items-start justify-between mb-5">
+                                    <div class="w-14 h-14 rounded-2xl ${tool.color} flex items-center justify-center text-xl shadow-sm border border-white/50">
+                                        <i class="fa-solid ${tool.icon}"></i>
+                                    </div>
+                                    <div class="bg-emerald-50 text-emerald-600 border border-emerald-100 px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest shadow-sm flex items-center gap-1.5">
+                                        <span class="relative flex h-1.5 w-1.5">
+                                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                          <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                                        </span>
+                                        Active
+                                    </div>
+                                </div>
+                                <h3 class="font-bold text-lg text-slate-800 mb-2">${tool.name}</h3>
+                                <p class="text-sm text-slate-500 mb-8 flex-1 font-medium leading-relaxed">${tool.description}</p>
+                                <button onclick="window.open('${tool.url}', '_blank')" class="w-full py-3.5 rounded-xl bg-slate-50 text-slate-600 font-bold text-xs hover:bg-slate-800 hover:text-white transition group-hover:shadow-md border border-slate-200 hover:border-slate-800 uppercase tracking-wide">Launch App <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            },
+
+            // --- TOOL REQUEST LOGIC ---
+            toggleToolRequestModal() {
+                const m = document.getElementById('tool-request-modal');
+                if (m.classList.contains('hidden')) {
+                    // Reset fields
+                    document.getElementById('req-tool-name').value = '';
+                    document.getElementById('req-tool-link').value = '';
+                    document.getElementById('req-tool-cost').value = '';
+                    document.getElementById('req-tool-purpose').value = '';
+                    m.classList.remove('hidden');
+                } else {
+                    m.classList.add('hidden');
+                }
+            },
+
+            submitToolRequest() {
+                const name = document.getElementById('req-tool-name').value;
+                const cost = document.getElementById('req-tool-cost').value;
+                
+                if (!name) {
+                    alert("Please provide a tool name.");
+                    return;
+                }
+
+                // Simulate submission
+                const btn = document.querySelector('#tool-request-modal .btn-gradient-primary');
+                const originalText = btn.innerText;
+                
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Sending...';
+                
+                setTimeout(() => {
+                    alert(`Request for ${name} (${cost}) submitted to finance for approval.`);
+                    this.toggleToolRequestModal();
+                    btn.innerText = originalText;
+                }, 1000);
+            },
+            
+            toggleNewTaskModal() {
+                // Legacy support if called from elsewhere, redirects to standard toggler
+                this.toggleTaskModal();
+            },
+
+            toggleTaskModal(id = null) {
+                const m = document.getElementById('task-modal');
+                const btn = document.getElementById('task-save-btn');
+                const deleteBtn = document.getElementById('task-delete-btn');
+                const title = document.getElementById('task-modal-title');
+                
+                if (m.classList.contains('hidden')) {
+                    // Opening
+                    this.populateModal(); // Sets up dropdowns options first
+                    
+                    if (id) {
+                        // Edit Mode
+                        const t = db.tasks.find(task => task.id === id);
+                        if (t) {
+                            this.editingTaskId = id;
+                            document.getElementById('modal-task-title').value = t.title;
+                            document.getElementById('modal-project').value = t.projectId;
+                            // Update milestones based on project
+                            this.updateMilestoneDropdown();
+                            document.getElementById('modal-milestone').value = t.milestoneId || '';
+                            document.getElementById('modal-assignee').value = t.assigneeId;
+                            document.getElementById('modal-task-due').value = t.due;
+                            
+                            title.innerText = "Edit Entry";
+                            btn.innerText = "Save Changes";
+                            deleteBtn.classList.remove('hidden');
+                        }
+                    } else {
+                        // Create Mode
+                        this.editingTaskId = null;
+                        document.getElementById('modal-task-title').value = '';
+                        document.getElementById('modal-project').selectedIndex = 0;
+                        this.updateMilestoneDropdown(); // Reset milestones
+                        document.getElementById('modal-assignee').selectedIndex = 0;
+                        document.getElementById('modal-task-due').value = '';
+                        
+                        title.innerText = "New Entry";
+                        btn.innerText = "Execute Entry";
+                        deleteBtn.classList.add('hidden');
+                    }
+                    m.classList.remove('hidden'); 
+                } else { 
+                    m.classList.add('hidden'); 
+                }
+            },
+
+            populateModal() {
+                document.getElementById('modal-project').innerHTML = db.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                const teamOptions = db.team.map(u => `<option value="${u.id}">${u.name} — ${u.role}</option>`).join('');
+                const meOption = `<option value="${db.currentUser}">Me (Gray) — Executive Lead</option>`;
+                document.getElementById('modal-assignee').innerHTML = meOption + teamOptions;
+                this.updateMilestoneDropdown();
+            },
+
+            updateMilestoneDropdown() {
+                const projId = document.getElementById('modal-project').value;
+                const project = db.projects.find(p => p.id === projId);
+                const milestoneSelect = document.getElementById('modal-milestone');
+                
+                if (project && project.milestones) {
+                    milestoneSelect.innerHTML = project.milestones.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+                } else {
+                    milestoneSelect.innerHTML = '<option value="">No milestones found</option>';
+                }
+            },
+
+            saveTask() {
+                const title = document.getElementById('modal-task-title').value;
+                const projectId = document.getElementById('modal-project').value;
+                const milestoneId = document.getElementById('modal-milestone').value;
+                const assigneeId = document.getElementById('modal-assignee').value;
+                const due = document.getElementById('modal-task-due').value;
+
+                if (!title) {
+                    alert('Please enter a task description.');
+                    return;
+                }
+
+                if (this.editingTaskId) {
+                    // Update Existing
+                    const index = db.tasks.findIndex(t => t.id === this.editingTaskId);
+                    if (index > -1) {
+                        db.tasks[index] = {
+                            ...db.tasks[index],
+                            title, projectId, milestoneId, assigneeId, due
+                        };
+                    }
+                } else {
+                    // Create New
+                    const newTask = {
+                        id: 't' + Date.now(),
+                        title: title,
+                        projectId: projectId,
+                        milestoneId: milestoneId,
+                        status: 'todo',
+                        assigneeId: assigneeId,
+                        priority: 'med', // Default
+                        due: due || new Date().toISOString().split('T')[0]
+                    };
+                    db.tasks.push(newTask);
+                }
+
+                this.toggleTaskModal();
+                this.refreshActiveView();
+            },
+
+            deleteTask() {
+                if (this.editingTaskId && confirm('Are you sure you want to delete this task?')) {
+                    db.tasks = db.tasks.filter(t => t.id !== this.editingTaskId);
+                    this.toggleTaskModal();
+                    this.refreshActiveView();
+                }
+            },
+
+            refreshActiveView() {
+                if (this.currentView === 'tasks') {
+                    this.renderTaskColumns(); // Efficient re-render
+                } else if (this.currentView === 'dashboard') {
+                    this.renderDashboard(document.getElementById('app-view'));
+                } else if (this.currentView === 'calendar') {
+                    this.renderCalendarGrid();
+                }
+                pomo.populateTasks();
+            },
+            
+            // --- SETTINGS MODAL LOGIC ---
+            toggleSettingsModal() {
+                const m = document.getElementById('settings-modal');
+                if (m.classList.contains('hidden')) {
+                    this.switchSettingsTab(this.activeSettingsTab || 'profile'); // Safely load default
+                    m.classList.remove('hidden');
+                } else {
+                    m.classList.add('hidden');
+                }
+            },
+
+            switchSettingsTab(tab) {
+                this.activeSettingsTab = tab;
+                
+                // Update Sidebar Styles
+                const tabs = ['profile', 'integrations', 'notifications', 'billing'];
+                tabs.forEach(t => {
+                    const btn = document.getElementById(`set-tab-${t}`);
+                    if(t === tab) {
+                        btn.className = "w-full text-left px-5 py-3 rounded-2xl text-xs font-bold text-slate-800 bg-white shadow-sm border border-slate-100 flex items-center gap-3 transition-all";
+                        btn.querySelector('i').classList.add('text-slate-800');
+                        btn.querySelector('i').classList.remove('text-slate-400');
+                    } else {
+                        btn.className = "w-full text-left px-5 py-3 rounded-2xl text-xs font-bold text-slate-500 hover:bg-white hover:text-slate-900 hover:shadow-sm transition flex items-center gap-3 border border-transparent";
+                        btn.querySelector('i').classList.remove('text-slate-800');
+                        btn.querySelector('i').classList.add('text-slate-400');
+                    }
+                });
+
+                const content = document.getElementById('settings-content');
+                
+                if (tab === 'profile') {
+                    content.innerHTML = `
+                        <div class="max-w-2xl animate-in fade-in slide-in-from-bottom-2 duration-300">
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">My Profile</h2>
+                            <p class="text-slate-500 text-sm mb-10">Manage your personal information.</p>
+                            
+                            <div class="flex items-center gap-8 mb-10">
+                                <div class="w-24 h-24 rounded-full bg-slate-200 border-4 border-white shadow-lg overflow-hidden">
+                                    <img src="https://ui-avatars.com/api/?name=Gray&background=eef3f8&color=334155&size=128" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <button class="btn-gradient-light px-6 py-2.5 rounded-full text-xs font-bold shadow-sm hover:shadow-md transition mb-2">Change Avatar</button>
+                                    <p class="text-[10px] text-slate-400">JPG, GIF or PNG. Max size of 800K</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">First Name</label>
+                                    <input type="text" id="profile-firstname" value="Gray" class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Last Name</label>
+                                    <input type="text" id="profile-lastname" value="Executive" class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Email Address</label>
+                                <input type="email" id="profile-email" value="gray@cuadro.compass" class="w-full px-4 py-3 text-sm focus:ring-1 focus:ring-slate-200">
+                            </div>
+
+                            <div class="mb-10">
+                                <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Role</label>
+                                <input type="text" value="Strategy Lead" disabled class="w-full px-4 py-3 text-sm bg-slate-50 text-slate-400 border-slate-100">
+                            </div>
+
+                            <div class="flex justify-end gap-4 border-t border-slate-200 pt-6">
+                                <button onclick="app.toggleSettingsModal()" class="px-6 py-3 rounded-full text-xs font-bold text-slate-500 hover:text-slate-900 transition">Cancel</button>
+                                <button onclick="app.saveProfileSettings(this)" class="btn-gradient-primary px-8 py-3 rounded-full text-xs font-bold text-white shadow-lg hover:shadow-xl transition">Save Changes</button>
+                            </div>
+                        </div>
+                    `;
+                } else if (tab === 'integrations') {
+                    content.innerHTML = `
+                        <div class="max-w-2xl animate-in fade-in slide-in-from-bottom-2 duration-300">
+                            <div class="flex justify-between items-end mb-10">
+                                <div>
+                                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Integrations</h2>
+                                    <p class="text-slate-500 text-sm">Connect your favorite tools to Cuadro.</p>
+                                </div>
+                                <button onclick="app.connectNewIntegration()" class="btn-gradient-primary px-5 py-2.5 rounded-full text-xs font-bold text-white shadow-md hover:shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-plus"></i> Connect New App
+                                </button>
+                            </div>
+
+                            <div class="space-y-4">
+                                ${[
+                                    {name: 'Slack', icon: 'fa-slack', desc: 'Send task notifications to channels.', connected: true, color: 'text-purple-500'},
+                                    {name: 'Figma', icon: 'fa-figma', desc: 'Sync design files directly to projects.', connected: true, color: 'text-pink-500'},
+                                    {name: 'GitHub', icon: 'fa-github', desc: 'Link commits to development tasks.', connected: false, color: 'text-slate-800'},
+                                    {name: 'Notion', icon: 'fa-n', desc: 'Embed docs within project briefs.', connected: false, color: 'text-slate-800'},
+                                    {name: 'Google Drive', icon: 'fa-google-drive', desc: 'Attach files from your drive.', connected: true, color: 'text-blue-500'}
+                                ].map(app => `
+                                    <div class="flex items-center justify-between p-5 bg-white/60 rounded-3xl border border-white shadow-sm hover:shadow-md transition">
+                                        <div class="flex items-center gap-5">
+                                            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-xl shadow-soft border border-slate-100 ${app.color}">
+                                                <i class="fa-brands ${app.icon}"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold text-slate-800">${app.name}</h4>
+                                                <p class="text-xs text-slate-500">${app.desc}</p>
+                                            </div>
+                                        </div>
+                                        <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                                            <input type="checkbox" name="toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300 ${app.connected ? 'right-0 border-emerald-400' : 'left-0 border-slate-300'}" ${app.connected ? 'checked' : ''}/>
+                                            <label class="toggle-label block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-300 ${app.connected ? 'bg-emerald-400' : 'bg-slate-300'}"></label>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else if (tab === 'notifications') {
+                    content.innerHTML = `
+                        <div class="max-w-2xl animate-in fade-in slide-in-from-bottom-2 duration-300">
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">Notifications</h2>
+                            <p class="text-slate-500 text-sm mb-10">Control how you receive alerts.</p>
+                            
+                            <div class="space-y-8">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Email Alerts</h4>
+                                    <div class="space-y-3">
+                                        <label class="flex items-center justify-between p-4 bg-white/40 rounded-2xl border border-slate-100">
+                                            <span class="text-sm font-bold text-slate-700">Project Mentions</span>
+                                            <input type="checkbox" checked class="w-5 h-5 text-slate-800 rounded border-slate-300 focus:ring-0">
+                                        </label>
+                                        <label class="flex items-center justify-between p-4 bg-white/40 rounded-2xl border border-slate-100">
+                                            <span class="text-sm font-bold text-slate-700">Task Assignments</span>
+                                            <input type="checkbox" checked class="w-5 h-5 text-slate-800 rounded border-slate-300 focus:ring-0">
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Push Notifications</h4>
+                                    <div class="space-y-3">
+                                        <label class="flex items-center justify-between p-4 bg-white/40 rounded-2xl border border-slate-100">
+                                            <span class="text-sm font-bold text-slate-700">Direct Messages</span>
+                                            <input type="checkbox" checked class="w-5 h-5 text-slate-800 rounded border-slate-300 focus:ring-0">
+                                        </label>
+                                        <label class="flex items-center justify-between p-4 bg-white/40 rounded-2xl border border-slate-100">
+                                            <span class="text-sm font-bold text-slate-700">Deadline Reminders</span>
+                                            <input type="checkbox" class="w-5 h-5 text-slate-800 rounded border-slate-300 focus:ring-0">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    content.innerHTML = `<div class="flex items-center justify-center h-full text-slate-400">Section under development</div>`;
+                }
+            }
+        };
+
+        window.onload = () => {
+            console.log('Cuadro Compass v0.07');
+            app.navigate('login'); // Default to login screen
+            pomo.updateDisplay();
+            pomo.populateTasks(); 
+            
+            // Click outside to close menus
+            document.addEventListener('click', (e) => {
+                // User Menu
+                const menu = document.getElementById('user-menu-popup');
+                const trigger = document.getElementById('user-menu-container');
+                if (menu && !menu.classList.contains('hidden') && trigger && !trigger.contains(e.target)) {
+                    menu.classList.add('hidden');
+                    menu.classList.remove('flex');
+                }
+
+                // Task Filter Menu
+                const taskMenu = document.getElementById('task-filter-menu');
+                if (taskMenu && !taskMenu.classList.contains('hidden') && !taskMenu.contains(e.target)) {
+                    taskMenu.classList.add('hidden');
+                }
+
+                // Calendar Filter Menu
+                const calMenu = document.getElementById('calendar-filter-menu');
+                if (calMenu && !calMenu.classList.contains('hidden') && !calMenu.contains(e.target)) {
+                    calMenu.classList.add('hidden');
+                }
+            });
+        };
+    </script>
+</body>
+</html>
